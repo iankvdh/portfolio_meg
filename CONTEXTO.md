@@ -1,8 +1,9 @@
 # Contexto del proyecto: portfolio de Meg
 
-Este archivo es el punto de partida para el agente que arme este repo. Resume
+Este archivo es el punto de partida para el agente que siga este repo. Resume
 qué se construye, con qué stack y qué prácticas se heredan de otros proyectos
-del autor (Parkit). El repo está vacío: todavía no hay nada inicializado.
+del autor (Parkit). **La base ya está armada y publicada en Vercel:** ver §9
+(estado actual) y §10 (próximo paso: identidad visual con Meg).
 
 ## 1. Objetivo
 
@@ -245,19 +246,31 @@ abrir una pieza`. Un commit por cambio. No agregar líneas `Co-Authored-By`.
 - `CLAUDE.md` que solo la importa (`@AGENTS.md`), igual que en Parkit.
 - Checklist antes de PR: `make lint && make typecheck && make test && make build`.
 
-## 6. Deploy en Vercel
+## 6. Deploy en Vercel (ya configurado)
 
-- **Salida estática** (`output: 'static'`, sin adapter) mientras no haga falta
-  servidor. Vercel detecta Astro solo: build `bun run build`, salida `dist/`.
-- **Previews automáticas** por PR y producción desde `main`.
-- **No copiar el `vercel.json` de Parkit.** Era un rewrite de SPA
-  (`/(.*)` → `/index.html`) y acá rompería el ruteo: Astro genera un HTML por
-  ruta.
+- **Producción:** https://portfolio-meg-lake.vercel.app. Se publica con cada
+  push a `main`.
+- **Previews:** cada push a `develop`, a otra rama o a un PR genera una URL
+  propia. No toca producción.
+- **Cuenta:** Hobby (gratis) de `iankvdh`. No cobra: si se pasa un límite,
+  frena los deploys. Hace un build a la vez (uno espera al otro). Es para uso
+  personal y no comercial. Si el proyecto pasa a ser pago o comercial,
+  corresponde el plan Pro o pasar el proyecto a una cuenta de Meg.
+- **Deployment Protection en Standard:** producción es pública; los previews
+  piden login de Vercel. Para mostrarle un preview a Meg, usar **Share** en el
+  deploy para generar un link sin login.
+- **`vercel.json`:** fija `bun install --frozen-lockfile` y `bun run build`
+  (Astro con el runtime de Bun, para no depender del Node de Vercel), salida
+  `dist/`. Sitio 100 % estático, sin adapter.
+- **No copiar el `vercel.json` de Parkit:** era un rewrite de SPA
+  (`/(.*)` → `/index.html`) y acá rompería el ruteo, porque Astro genera un
+  HTML por ruta.
 - El adapter `@astrojs/vercel` se agrega recién al sumar Keystatic en modo
   GitHub, o si alguna página necesita servidor (por ejemplo, un formulario de
   contacto que mande mail con Resend).
-- Configurar `site` en `astro.config.mjs` con el dominio final, para el
-  sitemap (`@astrojs/sitemap`) y las URLs absolutas de Open Graph.
+- `site` en `astro.config.mjs` ya apunta al dominio de producción: lo usan el
+  sitemap y las URLs absolutas de Open Graph. Si se compra un dominio propio,
+  cambiarlo ahí.
 
 ## 7. Lo que NO se trae de Parkit
 
@@ -283,7 +296,7 @@ src/
 public/           # favicon, imagen OG, CV en PDF
 ```
 
-## 9. Estado actual: la base ya está armada
+## 9. Estado actual: base armada y publicada
 
 Ya está hecho (diciembre 2026), con `make check` en verde:
 
@@ -314,13 +327,80 @@ Diferencias con lo planeado, ya resueltas:
 - Las reglas de tipos de typescript-eslint aplican a `.ts` y `.tsx`; en los
   `.astro` va el recomendado de `eslint-plugin-astro`.
 
-Próximos pasos:
+### Repo y ramas
 
-1. Commit inicial en `main` y crear `develop`; crear el repo en GitHub.
-2. Conectar el repo a Vercel y cambiar `site` en `astro.config.mjs` por el
-   dominio real.
-3. Definir con la diseñadora la identidad visual (tipografías, paleta, tono) y
-   pasarla a `@theme` en `src/styles/global.css`.
-4. Cargar las colecciones reales y diseñar las secciones: sobre mí / CV y
-   contacto.
-5. Agregar una imagen Open Graph (`public/og.jpg`) y la meta `og:image`.
+- GitHub: `git@github.com:iankvdh/portfolio_meg.git` (**público**).
+- `develop` es la rama por defecto: ahí se trabaja y ahí apuntan los PR.
+  `main` es producción; se actualiza mergeando `develop`.
+- No hay `gh` instalado en esta PC: los PR se abren desde la web de GitHub.
+- CI (GitHub Actions) en verde en `develop` y `main`.
+- Commits: Conventional Commits en español, **nunca** con `Co-Authored-By`
+  ni otra atribución a Claude.
+
+Historial hasta acá:
+
+1. `chore: base del portfolio con Astro, animaciones y herramientas`
+2. `chore(vercel): instalar y buildear con Bun en Vercel`
+3. `chore(config): usar la URL de producción de Vercel como site`
+4. `docs: actualizar el contexto con el deploy y los próximos pasos`
+
+## 10. Próximo paso: definir la identidad con Meg
+
+La base técnica está lista. Lo que sigue es de diseño y contenido, y sale de
+una charla con Meg. Lo que hay que definir:
+
+**Identidad y tono**
+
+- Tres o cuatro palabras que describan su trabajo (por ejemplo: sastrería,
+  experimental, sustentable, minimalista, artesanal).
+- Portfolios, marcas o sitios que le gusten, y qué le gusta de cada uno.
+  Referencias útiles: Awwwards, Codrops, sitios de marcas de moda que admire.
+- Para quién es el sitio: marcas que contratan, estudios, prensa, clientes
+  particulares. Cambia qué se muestra primero.
+
+**Visual**
+
+- Paleta: dos o tres colores base y uno de acento. ¿Fondo claro, oscuro o
+  cambia por colección?
+- Tipografías: una de títulos (display, con carácter) y una de texto (legible).
+  Preferir Google Fonts u otras con licencia web libre; autoalojar con
+  `@fontsource`.
+- Logo o firma: ¿tiene uno, o el nombre en una tipografía alcanza?
+
+**Contenido**
+
+- Colecciones: cuáles van, en qué orden; por cada una, título, año, texto y
+  fotos (portada + galería), con créditos de fotografía si corresponde.
+- Fotos en la mejor calidad que tenga (el sitio las optimiza solo). Formato
+  vertical u horizontal predominante: define la grilla.
+- Sobre mí / CV: bio corta, formación, experiencia, premios o prensa. ¿CV
+  descargable en PDF?
+- Contacto: mail, Instagram, otras redes. ¿Formulario o solo links?
+- Idioma: ¿sólo español, o también inglés? (conviene decidirlo antes de
+  armar las páginas).
+
+**Experiencia y animación**
+
+- ¿Qué tan intensa? Desde transiciones sutiles hasta una experiencia más
+  inmersiva (cursor personalizado, efectos WebGL sobre las fotos).
+- Momento estrella: ¿la portada, la transición de grilla a colección, la
+  galería?
+
+**Dominio**
+
+- ¿Dominio propio (por ejemplo `megapellido.com`)? Se compra aparte y se
+  conecta en Vercel → Domains; después se actualiza `site`.
+
+Con esas respuestas, los pasos técnicos son:
+
+1. Pasar paleta y tipografías a `@theme` en `src/styles/global.css` e
+   instalar las fuentes.
+2. Reemplazar las colecciones e imágenes de ejemplo de `src/content/` y
+   `src/assets/` por las reales.
+3. Diseñar y animar inicio, colección, sobre mí y contacto (componentes en
+   `src/components/`, animaciones en `src/animations/`).
+4. Agregar la imagen Open Graph (`public/og.jpg`) y la meta `og:image` en
+   `BaseLayout.astro`.
+5. Revisar Lighthouse en mobile (objetivo: 90 o más) y
+   `prefers-reduced-motion`.
+6. Más adelante: Keystatic para que Meg edite sola (§4).
