@@ -1,0 +1,57 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'Portfolio de Meg, diseñadora de indumentaria.' } =
+  Astro.props;
+const fullTitle = title === 'Meg' ? title : `${title} — Meg`;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={Astro.url.href} />
+    <ClientRouter />
+  </head>
+  <body class="min-h-dvh antialiased">
+    <slot />
+  </body>
+</html>
+
+<script>
+  import { animatePage } from '../animations/page';
+  import {
+    startSmoothScroll,
+    stopSmoothScroll,
+  } from '../animations/smoothScroll';
+
+  // Con <ClientRouter /> los scripts NO se vuelven a ejecutar al navegar: las
+  // animaciones se arman en cada `astro:page-load` y se limpian antes de
+  // reemplazar la página.
+  let cleanup: (() => void) | null = null;
+
+  document.addEventListener('astro:page-load', () => {
+    startSmoothScroll();
+    cleanup = animatePage(document);
+  });
+
+  document.addEventListener('astro:before-swap', () => {
+    cleanup?.();
+    cleanup = null;
+    stopSmoothScroll();
+  });
+</script>

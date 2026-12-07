@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(git rev-parse --show-toplevel)"
+export PATH="$PWD/node_modules/.bin:$HOME/.bun/bin:$PATH"
+
+# Prettier corre SOLO sobre los archivos staged y los vuelve a stagear.
+# Formatear todo el repo reescribiría archivos ajenos al commit y dejaría el
+# árbol sucio.
+FILES=()
+while IFS= read -r -d '' file; do
+  [[ -f "$file" ]] || continue
+  case "$file" in
+    *.ts | *.tsx | *.astro | *.js | *.mjs | *.cjs | *.json | *.md | *.mdx | *.css | *.yml | *.yaml)
+      FILES+=("$file")
+      ;;
+  esac
+done < <(git diff --cached --name-only --diff-filter=ACMR -z)
+
+if [[ ${#FILES[@]} -gt 0 ]]; then
+  echo "→ Prettier (${#FILES[@]} archivo/s staged)"
+  prettier --write --ignore-unknown "${FILES[@]}"
+  git add -- "${FILES[@]}"
+else
+  echo "→ Prettier (sin archivos staged para formatear)"
+fi
+
+echo "→ ESLint"
+bun run lint
+
+echo "✓ Pre-commit OK"

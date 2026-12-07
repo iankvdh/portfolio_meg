@@ -1,0 +1,72 @@
+# AGENTS — portfolio de Meg
+
+## Misión
+
+Portfolio web de una diseñadora de indumentaria: colecciones con muchas fotos,
+animaciones cuidadas, rápido y accesible. Deploy en Vercel. El contexto
+completo (stack, decisiones, referencias) está en [CONTEXTO.md](./CONTEXTO.md).
+
+## Stack
+
+- Astro 7 + TypeScript estricto. React sólo en islas (`client:visible` o
+  `client:idle` antes que `client:load`).
+- Tailwind CSS v4: los tokens de diseño están en `@theme` de
+  `src/styles/global.css`.
+- Animación: GSAP (con todos sus plugins, gratis) + Lenis; Motion dentro de
+  islas React; View Transitions de Astro (`<ClientRouter />`).
+- Contenido: content collections en `src/content/`, esquema en
+  `src/content.config.ts`.
+- Bun para todo. Astro corre con el runtime de Bun (`bun --bun astro`), porque
+  Astro 7 pide Node ≥ 22.23.4.
+
+## Reglas
+
+1. Las fotos van siempre con `<Image>`/`<Picture>` de `astro:assets`, con `alt`
+   y `sizes`. Nada de `<img>` sueltos con archivos de `public/`.
+2. Las animaciones van en `src/animations/`, no repartidas por los componentes.
+   Para entradas simples, usar los atributos `data-split` y `data-reveal`.
+3. Toda animación respeta `prefers-reduced-motion` (`gsap.matchMedia()`).
+4. Con View Transitions los scripts no se re-ejecutan: inicializar en
+   `astro:page-load` y limpiar en `astro:before-swap` (ver `BaseLayout.astro`).
+5. Animar sólo `transform` y `opacity`.
+6. El esquema de contenido se mantiene plano: más adelante se migra a
+   Keystatic para que la diseñadora edite sola.
+
+## Dónde va cada cosa
+
+- Páginas: `src/pages/`. Layouts: `src/layouts/`.
+- Componentes `.astro` e islas `.tsx`: `src/components/`.
+- Animaciones: `src/animations/`. Utilidades puras: `src/lib/`.
+- Contenido: `src/content/colecciones/`. Fotos: `src/assets/`.
+- Tests: colocalizados (`*.test.ts`). Las islas usan
+  `// @vitest-environment happy-dom`.
+
+## Desarrollo
+
+```bash
+make install   # dependencias + hook de pre-commit
+make dev       # http://localhost:4321
+make help      # todos los comandos
+```
+
+Para dejar el servidor en segundo plano: `bun --bun astro dev --background`
+(se maneja con `astro dev stop|status|logs`).
+
+## Checklist antes de PR
+
+```bash
+make check     # lint + typecheck + test + build, igual que la CI
+```
+
+## Git
+
+- `main` = producción (Vercel), `develop` = integración. Ramas `feat/`,
+  `fix/`, `chore/`, `docs/`, `refactor/` desde `develop`; PR contra `develop`.
+- Conventional Commits en español: `feat(galeria): agregar transición al abrir
+una pieza`. Un commit por cambio. Sin líneas `Co-Authored-By`.
+
+## Documentación
+
+- Astro: https://docs.astro.build (routing, content collections, view
+  transitions, imágenes).
+- GSAP: https://gsap.com/docs/v3/ — Lenis: https://github.com/darkroomengineering/lenis

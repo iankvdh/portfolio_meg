@@ -1,0 +1,33 @@
+@import 'tailwindcss';
+
+/*
+ * Tokens de diseño. Son provisorios: se definen con la diseñadora.
+ * Tailwind genera las clases a partir de acá (bg-paper, text-ink, font-display…).
+ */
+@theme {
+  --color-paper: #f4f1ec;
+  --color-ink: #141414;
+  --color-muted: #6b6560;
+  --color-accent: #b4532a;
+
+  --font-display: 'Times New Roman', Georgia, serif;
+  --font-body: ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+  }
+
+  /* Recomendado por Lenis. */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis:not(.lenis-autoToggle).lenis-stopped {
+    overflow: clip;
+  }
+}
