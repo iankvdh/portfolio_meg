@@ -1,57 +1,131 @@
 ---
 import { ClientRouter } from 'astro:transitions';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { idiomas, localeOg, otroIdioma, type Idioma } from '../i18n/idiomas';
+import { urlEquivalente } from '../i18n/rutas';
+import { t } from '../i18n/ui';
+import { claveIdioma, nombreSitio } from '../lib/sitio';
 import '../styles/global.css';
 
 interface Props {
-  title: string;
+  lang: Idioma;
+  /** Sin título, la pestaña muestra sólo el nombre (portada). */
+  title?: string;
   description?: string;
 }
 
-const { title, description = 'Portfolio de Meg, diseñadora de indumentaria.' } =
-  Astro.props;
-const fullTitle = title === 'Meg' ? title : `${title} — Meg`;
+const { lang, title, description = t(lang)('meta.descripcion') } = Astro.props;
+const tr = t(lang);
+const fullTitle = title ? `${title} — ${nombreSitio}` : nombreSitio;
+const pathname = Astro.url.pathname;
+const alternativas = idiomas.map((idioma) => ({
+  idioma,
+  href: new URL(urlEquivalente(pathname, idioma), Astro.site).href,
+}));
+const xDefault = alternativas.find((a) => a.idioma === 'en')?.href;
+// La redirección por idioma del navegador sólo corre en la portada en inglés.
+const esPortadaEn = pathname === '/';
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {esPortadaEn && <script is:inline define:vars={{ claveIdioma }}>
+      // Primera visita con el navegador en español → /es/. Se decide una
+      // vez por sesión; si la persona eligió un idioma con el selector, se
+      // respeta siempre. Va inline en el <head> para que no se vea un
+      // parpadeo en inglés.
+      try {
+        const visto = sessionStorage.getItem('idioma-auto');
+        sessionStorage.setItem('idioma-auto', '1');
+        const idioma = (
+          navigator.languages?.[0] ??
+          navigator.language ??
+          ''
+        ).toLowerCase();
+        if (
+          !localStorage.getItem(claveIdioma) &&
+          !visto &&
+          idioma.startsWith('es')
+        ) {
+          location.replace('/es/' + location.search + location.hash);
+        }
+      } catch {
+        // Sin storage (modo privado estricto): se queda en inglés.
+      }
+    </script>}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(pathname, Astro.site).href} />
+    {alternativas.map(({ idioma, href }) => (
+      <link rel="alternate" hreflang={idioma} href={href} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={xDefault} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={Astro.url.href} />
+    <meta property="og:url" content={new URL(pathname, Astro.site).href} />
+    <meta property="og:site_name" content={nombreSitio} />
+    <meta property="og:locale" content={localeOg[lang]} />
+    <meta property="og:locale:alternate" content={localeOg[otroIdioma(lang)]} />
     <ClientRouter />
   </head>
-  <body class="min-h-dvh antialiased">
-    <slot />
+  <body class="flex min-h-dvh flex-col antialiased">
+    <a
+      href="#contenido"
+      class="sr-only z-50 bg-ink px-4 py-3 text-paper focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+    >
+      {tr('a11y.saltar')}
+    </a>
+    <Header lang={lang} />
+    <main id="contenido" class="flex-1">
+      <slot />
+    </main>
+    <Footer lang={lang} />
   </body>
 </html>
 
 <script>
+  import { initMenu } from '../animations/menu';
   import { animatePage } from '../animations/page';
   import {
     startSmoothScroll,
     stopSmoothScroll,
   } from '../animations/smoothScroll';
+  import { claveIdioma } from '../lib/sitio';
 
   // Con <ClientRouter /> los scripts NO se vuelven a ejecutar al navegar: las
   // animaciones se arman en cada `astro:page-load` y se limpian antes de
   // reemplazar la página.
-  let cleanup: (() => void) | null = null;
+  let cleanups: (() => void)[] = [];
 
   document.addEventListener('astro:page-load', () => {
     startSmoothScroll();
-    cleanup = animatePage(document);
+    cleanups = [animatePage(document), initMenu(document)];
   });
 
   document.addEventListener('astro:before-swap', () => {
-    cleanup?.();
-    cleanup = null;
+    cleanups.forEach((cleanup) => cleanup());
+    cleanups = [];
     stopSmoothScroll();
+  });
+
+  // Recordar el idioma que eligió la persona con el selector. El listener
+  // vive en `document`, que no se reemplaza al navegar: se registra una vez.
+  document.addEventListener('click', (e) => {
+    const link = (e.target as Element | null)?.closest<HTMLElement>(
+      '[data-idioma]',
+    );
+    if (!link?.dataset.idioma) return;
+    try {
+      localStorage.setItem(claveIdioma, link.dataset.idioma);
+    } catch {
+      // Sin storage: no se recuerda, pero el cambio de idioma funciona igual.
+    }
   });
 </script>

@@ -27,6 +27,16 @@ export function startSmoothScroll(): void {
   gsap.ticker.lagSmoothing(0);
 }
 
+/** Frena el scroll (por ejemplo, con el menú abierto) sin destruir Lenis. */
+export function pauseSmoothScroll(paused: boolean): void {
+  if (lenis) {
+    if (paused) lenis.stop();
+    else lenis.start();
+  }
+  // Sin Lenis (reduced motion), el scroll nativo se frena con CSS.
+  document.documentElement.classList.toggle('scroll-bloqueado', paused);
+}
+
 export function stopSmoothScroll(): void {
   if (!lenis) return;
   gsap.ticker.remove(tick);

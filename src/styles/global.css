@@ -31,3 +31,58 @@
     overflow: clip;
   }
 }
+
+@layer base {
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  /* Menú abierto sin Lenis (prefers-reduced-motion): frena el scroll nativo. */
+  html.scroll-bloqueado {
+    overflow: hidden;
+  }
+}
+
+/*
+ * Subrayado que se dibuja de izquierda a derecha al pasar el mouse. Queda
+ * fijo en el link de la página actual (`aria-current`), así en pantallas
+ * táctiles igual se ve dónde está la persona. Anima sólo `transform`.
+ */
+@utility subrayado {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: calc(50% - 0.8em);
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  &[aria-current]::after {
+    transform: scaleX(1);
+  }
+
+  @media (hover: hover) {
+    &:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::after {
+      transition: none;
+    }
+  }
+}
