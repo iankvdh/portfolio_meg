@@ -14,6 +14,9 @@ Portfolio web de una diseñadora de indumentaria.
 - **Prioridad:** lo visual. Animaciones dinámicas y un diseño con nivel de
   portfolio premiado (estilo Awwwards), sin sacrificar rendimiento ni
   accesibilidad.
+- **100 % responsive, también en celulares** (requisito obligatorio): mobile
+  first, sin scroll horizontal desde 320 px, alternativas táctiles para todo
+  lo que dependa del hover. Detalle en la regla 1 de `AGENTS.md`.
 - **Contenido:** al principio vive en el repo (lo carga el desarrollador). Más
   adelante la diseñadora tiene que poder editarlo sola (ver §4), así que el
   modelo de contenido se diseña desde el día 1 pensando en eso.

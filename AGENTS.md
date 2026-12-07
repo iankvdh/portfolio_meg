@@ -21,15 +21,30 @@ completo (stack, decisiones, referencias) está en [CONTEXTO.md](./CONTEXTO.md).
 
 ## Reglas
 
-1. Las fotos van siempre con `<Image>`/`<Picture>` de `astro:assets`, con `alt`
+1. **El sitio tiene que ser 100 % responsive, también en celulares.** Es
+   obligatorio, no un extra: buena parte de las visitas llegan desde Instagram,
+   en el teléfono.
+   - Mobile first: los estilos base son para celular y los breakpoints de
+     Tailwind (`sm:`, `md:`, `lg:`) agregan para pantallas más grandes.
+   - Nada de scroll horizontal ni contenido cortado desde 320 px de ancho.
+     Usar `min-h-dvh` (no `100vh`) y tipografías fluidas con `clamp()`.
+   - Todo lo que dependa del hover (cursor personalizado, efectos al pasar el
+     mouse) tiene una alternativa táctil, o se desactiva con
+     `@media (hover: none)`. Zonas táctiles de al menos 44 × 44 px.
+   - Las animaciones también corren bien en un celular de gama media; si una
+     es pesada (WebGL, muchos ScrollTriggers), se simplifica en mobile con
+     `gsap.matchMedia()`.
+   - Antes de dar algo por terminado, revisarlo en 360 px, 768 px y escritorio
+     (devtools en modo dispositivo) y, si se puede, en un teléfono real.
+2. Las fotos van siempre con `<Image>`/`<Picture>` de `astro:assets`, con `alt`
    y `sizes`. Nada de `<img>` sueltos con archivos de `public/`.
-2. Las animaciones van en `src/animations/`, no repartidas por los componentes.
+3. Las animaciones van en `src/animations/`, no repartidas por los componentes.
    Para entradas simples, usar los atributos `data-split` y `data-reveal`.
-3. Toda animación respeta `prefers-reduced-motion` (`gsap.matchMedia()`).
-4. Con View Transitions los scripts no se re-ejecutan: inicializar en
+4. Toda animación respeta `prefers-reduced-motion` (`gsap.matchMedia()`).
+5. Con View Transitions los scripts no se re-ejecutan: inicializar en
    `astro:page-load` y limpiar en `astro:before-swap` (ver `BaseLayout.astro`).
-5. Animar sólo `transform` y `opacity`.
-6. El esquema de contenido se mantiene plano: más adelante se migra a
+6. Animar sólo `transform` y `opacity`.
+7. El esquema de contenido se mantiene plano: más adelante se migra a
    Keystatic para que la diseñadora edite sola.
 
 ## Dónde va cada cosa
