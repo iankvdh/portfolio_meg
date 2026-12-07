@@ -330,6 +330,35 @@ Diferencias con lo planeado, ya resueltas:
 - Las reglas de tipos de typescript-eslint aplican a `.ts` y `.tsx`; en los
   `.astro` va el recomendado de `eslint-plugin-astro`.
 
+### Páginas bilingües (rama `feat/i18n-paginas`, diciembre 2026)
+
+- **Idiomas:** inglés por defecto sin prefijo y español bajo `/es/`, con
+  rutas traducidas: `/` ↔ `/es/`, `/collections/:slug/` ↔
+  `/es/colecciones/:slug/`, `/about/` ↔ `/es/sobre-mi/`, `/contact/` ↔
+  `/es/contacto/`. Mapa y helpers en `src/i18n/rutas.ts`; textos de
+  interfaz en `src/i18n/ui.ts`; `i18n` declarado en `astro.config.mjs`.
+- **Selector EN / ES** en el header (en celular, un solo link al otro
+  idioma). La elección se guarda en `localStorage.idioma`.
+- **Redirección:** en la primera visita de la sesión a `/`, si el navegador
+  está en español y no hay idioma guardado, un script inline en el `<head>`
+  manda a `/es/` (conservando el `#ancla`).
+- `hreflang` (en, es, x-default), `canonical` y `og:locale` en cada página.
+- **Contenido bilingüe** con campos planos `campo` / `campoEn`, los dos
+  obligatorios (sin traducción el build falla). Helper `traducir()` en
+  `src/lib/localizar.ts`.
+- **CV en la web:** `src/content/cv/` con `experiencia.yaml`,
+  `formacion.yaml` y `perfil.yaml` (bio, herramientas, idiomas, contacto,
+  ruta del PDF). Texto tomado de los CV, unificado entre idiomas y con las
+  erratas corregidas. Lo que no está cargado (mail, Instagram, PDF) no se
+  muestra.
+- **Páginas:** portada (hero + grilla), detalle de colección (con
+  "siguiente colección"), sobre mí, contacto y 404 bilingüe. Header con menú
+  a pantalla completa en celular (`src/animations/menu.ts`) y footer.
+- **CV en PDF:** los originales están en `privado/` (ignorado por git)
+  porque tienen celular, dos mails distintos y la dirección. Se publican en
+  `public/cv/` sólo cuando Meg confirme qué datos mostrar, y se activa el
+  botón con `cvPdf` / `cvPdfEn` en `perfil.yaml`.
+
 ### Repo y ramas
 
 - GitHub: `git@github.com:iankvdh/portfolio_meg.git` (**público**).
@@ -348,6 +377,13 @@ Historial hasta acá:
 4. `docs: actualizar el contexto con el deploy y los próximos pasos`
 
 ## 10. Próximo paso: definir la identidad con Meg
+
+**Cuestionario enviado:** las preguntas de abajo están armadas para Meg en
+un documento compartible (Claude Docs, link en manos del autor), con la
+revisión del CV (diferencias entre ES y EN y erratas) y las preguntas de
+privacidad. Idioma y CV ya están resueltos (ver §9). Con sus respuestas se
+completan `@theme`, las fuentes, `perfil.yaml` (mail, Instagram, PDF) y las
+colecciones reales.
 
 La base técnica está lista. Lo que sigue es de diseño y contenido, y sale de
 una charla con Meg. Lo que hay que definir:
