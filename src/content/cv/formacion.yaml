@@ -1,0 +1,18 @@
+# Formación, tomada del CV.
+- id: fadu-uba
+  orden: 1
+  institucion: Facultad de Arquitectura, Diseño y Urbanismo, UBA (FADU)
+  institucionEn: Faculty of Architecture, Design and Urbanism, University of Buenos Aires (FADU-UBA)
+  titulo: Diseño de Indumentaria
+  tituloEn: Fashion Design
+  desde: 2015
+  hasta: 2021
+
+- id: san-miguel-arcangel
+  orden: 2
+  institucion: Colegio San Miguel Arcángel
+  institucionEn: San Miguel Arcángel School
+  titulo: Primario y secundario
+  tituloEn: Primary and secondary education
+  desde: 2003
+  hasta: 2015

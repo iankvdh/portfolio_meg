@@ -1,0 +1,158 @@
+---
+import type { Idioma } from '../../i18n/idiomas';
+import { t, type ClaveUi } from '../../i18n/ui';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getExperiencia, getFormacion, getPerfil } from '../../lib/contenido';
+import { periodo, traducir, traducirOpcional } from '../../lib/localizar';
+
+interface Props {
+  lang: Idioma;
+}
+
+const { lang } = Astro.props;
+const tr = t(lang);
+const perfil = await getPerfil();
+const experiencia = await getExperiencia();
+const formacion = await getFormacion();
+const actualidad = tr('sobre.actualidad');
+const cvPdf = lang === 'en' ? perfil.cvPdfEn : perfil.cvPdf;
+const claveNivel = {
+  basico: 'nivel.basico',
+  intermedio: 'nivel.intermedio',
+  avanzado: 'nivel.avanzado',
+} as const satisfies Record<string, ClaveUi>;
+
+const titulo = tr('sobre.titulo');
+---
+
+<BaseLayout lang={lang} title={titulo}>
+  <div class="px-5 pt-28 pb-24 md:px-12 md:pt-36 md:pb-40">
+    <h1
+      data-split
+      class="font-display text-[clamp(2.5rem,9vw,8rem)] leading-[0.9] tracking-tight"
+    >
+      {titulo}
+    </h1>
+
+    <div class="mt-12 grid gap-10 md:mt-20 md:grid-cols-12">
+      <p
+        data-reveal
+        class="text-[clamp(1.25rem,2.5vw,1.75rem)] leading-snug md:col-span-8 md:col-start-5"
+      >
+        {traducir(perfil, 'bio', lang)}
+      </p>
+      {cvPdf && (
+        <a
+          data-reveal
+          href={cvPdf}
+          download
+          class="inline-flex min-h-11 items-center justify-center self-start border border-ink px-6 py-3 text-sm tracking-wide uppercase transition-colors hover:bg-ink hover:text-paper md:col-span-8 md:col-start-5 md:justify-self-start"
+        >
+          {tr('sobre.descargarCv')}
+        </a>
+      )}
+    </div>
+
+    <section
+      aria-labelledby="titulo-experiencia"
+      class="mt-20 grid gap-8 border-t border-ink/15 pt-6 md:mt-32 md:grid-cols-12"
+    >
+      <h2
+        id="titulo-experiencia"
+        class="text-xs tracking-[0.25em] text-muted uppercase md:col-span-4 md:text-sm"
+      >
+        {tr('sobre.experiencia')}
+      </h2>
+      <ol class="space-y-10 md:col-span-8">
+        {experiencia.map((item) => (
+          <li data-reveal class="grid gap-1 sm:grid-cols-[9rem_1fr] sm:gap-6">
+            <p class="text-sm text-muted tabular-nums">
+              {periodo(item.desde, item.hasta, actualidad)}
+            </p>
+            <div>
+              <h3 class="font-display text-2xl leading-tight">
+                {traducir(item, 'puesto', lang)}
+              </h3>
+              <p class="mt-1 text-sm tracking-wide uppercase">{item.empresa}</p>
+              {traducirOpcional(item, 'descripcion', lang) && (
+                <p class="mt-3 max-w-prose text-muted">
+                  {traducirOpcional(item, 'descripcion', lang)}
+                </p>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section
+      aria-labelledby="titulo-formacion"
+      class="mt-20 grid gap-8 border-t border-ink/15 pt-6 md:mt-32 md:grid-cols-12"
+    >
+      <h2
+        id="titulo-formacion"
+        class="text-xs tracking-[0.25em] text-muted uppercase md:col-span-4 md:text-sm"
+      >
+        {tr('sobre.formacion')}
+      </h2>
+      <ol class="space-y-10 md:col-span-8">
+        {formacion.map((item) => (
+          <li data-reveal class="grid gap-1 sm:grid-cols-[9rem_1fr] sm:gap-6">
+            <p class="text-sm text-muted tabular-nums">
+              {periodo(item.desde, item.hasta, actualidad)}
+            </p>
+            <div>
+              <h3 class="font-display text-2xl leading-tight">
+                {traducir(item, 'titulo', lang)}
+              </h3>
+              <p class="mt-1 text-muted">
+                {traducir(item, 'institucion', lang)}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <div class="mt-20 grid gap-16 border-t border-ink/15 pt-6 md:mt-32 md:grid-cols-12 md:gap-8">
+      <section aria-labelledby="titulo-herramientas" class="md:col-span-6">
+        <h2
+          id="titulo-herramientas"
+          class="mb-8 text-xs tracking-[0.25em] text-muted uppercase md:text-sm"
+        >
+          {tr('sobre.herramientas')}
+        </h2>
+        <ul data-reveal class="divide-y divide-ink/10">
+          {perfil.herramientas.map((h) => (
+            <li class="flex justify-between gap-4 py-3">
+              <span>{h.nombre}</span>
+              {h.nivel && (
+                <span class="text-muted">{tr(claveNivel[h.nivel])}</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section
+        aria-labelledby="titulo-idiomas"
+        class="md:col-span-5 md:col-start-8"
+      >
+        <h2
+          id="titulo-idiomas"
+          class="mb-8 text-xs tracking-[0.25em] text-muted uppercase md:text-sm"
+        >
+          {tr('sobre.idiomas')}
+        </h2>
+        <ul data-reveal class="divide-y divide-ink/10">
+          {perfil.idiomas.map((i) => (
+            <li class="flex flex-wrap justify-between gap-x-4 py-3">
+              <span>{traducir(i, 'idioma', lang)}</span>
+              <span class="text-muted">{traducir(i, 'nivel', lang)}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

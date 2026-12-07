@@ -14,4 +14,5 @@
 ## Checklist
 
 - [ ] `make check` en verde (lint, typecheck, test, build)
-- [ ] Probado en mobile y con `prefers-reduced-motion` activado
+- [ ] Revisado en 360 px, 768 px y escritorio, sin scroll horizontal
+- [ ] Probado con `prefers-reduced-motion` activado

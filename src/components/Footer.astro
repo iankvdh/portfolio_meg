@@ -1,0 +1,39 @@
+---
+import type { Idioma } from '../i18n/idiomas';
+import { t } from '../i18n/ui';
+import { getPerfil, linksDeContacto } from '../lib/contenido';
+import { nombreSitio } from '../lib/sitio';
+
+interface Props {
+  lang: Idioma;
+}
+
+const { lang } = Astro.props;
+const tr = t(lang);
+const contacto = linksDeContacto(await getPerfil(), tr);
+const anio = new Date().getFullYear();
+---
+
+<footer class="border-t border-ink/15 px-5 py-10 md:px-12">
+  <div class="flex flex-col gap-6 text-sm md:flex-row md:items-center md:justify-between">
+    <p class="text-muted">
+      © {anio} {nombreSitio}. {tr('pie.derechos')}
+    </p>
+    {contacto.length > 0 && (
+      <ul class="flex flex-wrap gap-x-6">
+        {contacto.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              rel={link.externo ? 'noopener' : undefined}
+              target={link.externo ? '_blank' : undefined}
+              class="subrayado inline-flex min-h-11 items-center tracking-wide uppercase"
+            >
+              {link.etiqueta}
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</footer>

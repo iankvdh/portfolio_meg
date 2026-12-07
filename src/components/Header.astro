@@ -1,0 +1,168 @@
+---
+import {
+  idiomas,
+  nombreIdioma,
+  otroIdioma,
+  type Idioma,
+} from '../i18n/idiomas';
+import { identificarRuta, ruta, urlEquivalente } from '../i18n/rutas';
+import { t } from '../i18n/ui';
+import { nombreSitio } from '../lib/sitio';
+
+interface Props {
+  lang: Idioma;
+}
+
+const { lang } = Astro.props;
+const tr = t(lang);
+const pathname = Astro.url.pathname;
+const actual = identificarRuta(pathname)?.nombre;
+
+const links: {
+  href: string;
+  texto: string;
+  activo: boolean;
+  current: 'page' | 'true';
+}[] = [
+  // Las colecciones viven en la portada: "Trabajos" lleva a su grilla.
+  {
+    href: `${ruta('inicio', lang)}#trabajos`,
+    texto: tr('nav.trabajos'),
+    activo: actual === 'coleccion',
+    // En una colección, "Trabajos" marca la sección, no la página.
+    current: 'true',
+  },
+  {
+    href: ruta('sobre', lang),
+    texto: tr('nav.sobre'),
+    activo: actual === 'sobre',
+    current: 'page',
+  },
+  {
+    href: ruta('contacto', lang),
+    texto: tr('nav.contacto'),
+    activo: actual === 'contacto',
+    current: 'page',
+  },
+];
+
+const selector = idiomas.map((idioma) => ({
+  idioma,
+  href: urlEquivalente(pathname, idioma),
+  activo: idioma === lang,
+}));
+const otro = {
+  idioma: otroIdioma(lang),
+  href: urlEquivalente(pathname, otroIdioma(lang)),
+};
+---
+
+{/* `mix-blend-difference` deja el texto legible sobre fondo claro y sobre fotos. */}
+<header class="fixed inset-x-0 top-0 z-40 text-white mix-blend-difference">
+  <div class="flex items-center justify-between gap-4 px-5 py-2 md:px-12 md:py-4">
+    <a
+      href={ruta('inicio', lang)}
+      class="inline-flex min-h-11 items-center font-display text-lg tracking-tight md:text-xl"
+    >
+      {nombreSitio}
+    </a>
+
+    <nav aria-label={tr('nav.principal')} class="hidden md:block">
+      <ul class="flex items-center gap-8 text-sm tracking-wide uppercase">
+        {links.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              aria-current={link.activo ? link.current : undefined}
+              class="subrayado inline-flex min-h-11 items-center"
+            >
+              {link.texto}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      {/* En celular no entra el par EN / ES junto al nombre: un solo link al otro idioma. */}
+      <a
+        href={otro.href}
+        hreflang={otro.idioma}
+        lang={otro.idioma}
+        data-idioma={otro.idioma}
+        aria-label={nombreIdioma[otro.idioma]}
+        class="inline-flex min-h-11 min-w-11 items-center justify-center text-sm tracking-wide uppercase sm:hidden"
+      >
+        {otro.idioma}
+      </a>
+      <ul
+        aria-label={tr('idioma.selector')}
+        class="hidden items-center text-sm tracking-wide uppercase sm:flex"
+      >
+        {selector.map(({ idioma, href, activo }, i) => (
+          <li class="flex items-center">
+            {i > 0 && (
+              <span aria-hidden="true" class="opacity-50">
+                /
+              </span>
+            )}
+            <a
+              href={href}
+              hreflang={idioma}
+              lang={idioma}
+              data-idioma={idioma}
+              aria-current={activo ? 'true' : undefined}
+              aria-label={nombreIdioma[idioma]}
+              class:list={[
+                'inline-flex min-h-11 min-w-11 items-center justify-center',
+                activo
+                  ? 'underline underline-offset-4'
+                  : 'opacity-60 hover:opacity-100',
+              ]}
+            >
+              {idioma}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <button
+        type="button"
+        data-menu-boton
+        aria-controls="menu-mobile"
+        aria-expanded="false"
+        class="group inline-flex min-h-11 min-w-11 items-center justify-center text-sm tracking-wide uppercase md:hidden"
+      >
+        <span class="group-aria-expanded:hidden">{tr('nav.menu')}</span>
+        <span class="hidden group-aria-expanded:inline">
+          {tr('nav.cerrar')}
+        </span>
+      </button>
+    </div>
+  </div>
+</header>
+
+{/* Fuera del header para que no herede el `mix-blend-difference`. */}
+<div
+  id="menu-mobile"
+  data-menu
+  hidden
+  class="fixed inset-0 z-30 flex flex-col justify-end bg-ink px-5 pt-24 pb-12 text-paper md:hidden"
+>
+  <nav aria-label={tr('nav.principal')}>
+    <ul class="space-y-2">
+      {links.map((link) => (
+        <li class="overflow-hidden">
+          <a
+            href={link.href}
+            data-menu-link
+            aria-current={link.activo ? link.current : undefined}
+            class="block py-1 font-display text-[clamp(2.75rem,14vw,5rem)] leading-none"
+          >
+            {link.texto}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</div>

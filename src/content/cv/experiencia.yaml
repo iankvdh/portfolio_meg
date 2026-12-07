@@ -1,0 +1,60 @@
+# Experiencia laboral, tomada del CV (texto unificado entre ES y EN y con las
+# erratas corregidas; pendiente de confirmar con Meg). Sin `hasta` = "hasta hoy".
+- id: touche-sport
+  orden: 1
+  empresa: Touche Sport
+  desde: 2025
+  hasta: 2026
+  puesto: Diseñadora de indumentaria
+  puestoEn: Fashion Designer
+  descripcion: >-
+    Desarrollo de colecciones de ropa deportiva. Elaboración de fichas
+    técnicas. Diseño de estampados. Modificación, escalado y ajustes de
+    moldería. Aprobación, corrección y seguimiento de muestras de
+    preproducción.
+  descripcionEn: >-
+    Sportswear collection development. Technical spec sheets (tech packs).
+    Print and pattern design. Pattern modification, grading and fitting.
+    Approval, correction and tracking of pre-production samples.
+
+- id: romanaca
+  orden: 2
+  empresa: Romanaca SRL
+  desde: 2023
+  hasta: 2025
+  puesto: Asistente de producto
+  puestoEn: Product Assistant
+  descripcion: >-
+    Seguimiento de talleres. Armado de fichas técnicas y geometrales. Gestión
+    de costos y actualización de catálogos. Manejo de redes sociales y diseño
+    de estampas. Edición de fotografías y asistencia en producciones de fotos.
+  descripcionEn: >-
+    Workshop supervision and tracking. Technical spec sheets and technical
+    flat sketches. Cost management and catalog updates. Social media
+    management and print design. Photo editing and photo shoot assistance.
+
+- id: las-lupes
+  orden: 3
+  empresa: Las Lupes
+  desde: 2021
+  hasta: 2022
+  puesto: Asistente integral de e-commerce y diseño
+  puestoEn: E-commerce & Design Assistant
+  descripcion: >-
+    Diseño de sellos, stencils y rapports. Creación de newsletters, banners,
+    feeds y stories para Instagram. Atención en el showroom y por redes
+    sociales. Control de stock en Cantabillium, Tienda Nube y Mercado Libre.
+    Carga de productos en Shopify.
+  descripcionEn: >-
+    Design of stamps, stencils and seamless repeat patterns (rapport).
+    Newsletters, banners and Instagram feeds and stories. Showroom and social
+    media customer service. Inventory control in Cantabillium, Tienda Nube
+    and Mercado Libre. Product uploads on Shopify.
+
+- id: paz-cornu
+  orden: 4
+  empresa: Paz Cornu
+  desde: 2020
+  hasta: 2021
+  puesto: Diseño y pintura de jeans (freelance)
+  puestoEn: Denim design and hand painting (freelance)

@@ -1,0 +1,13 @@
+---
+import type { InferGetStaticPropsType } from 'astro';
+import Coleccion from '../../../components/paginas/Coleccion.astro';
+import { pathsColecciones } from '../../../lib/contenido';
+
+export const getStaticPaths = pathsColecciones;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { coleccion, siguiente } = Astro.props;
+---
+
+<Coleccion lang="es" coleccion={coleccion} siguiente={siguiente} />

@@ -1,0 +1,46 @@
+# Datos personales y de contacto. Una sola entrada.
+#
+# El repo y el sitio son públicos: acá va sólo lo que Meg confirme que quiere
+# mostrar. Mail, Instagram y el PDF del CV quedan sin cargar hasta que
+# responda el cuestionario (lo que no está cargado no se muestra).
+- id: meggie
+  rol: Diseñadora de indumentaria
+  rolEn: Fashion Designer
+  bio: >-
+    Diseñadora de indumentaria graduada en FADU-UBA, con experiencia en
+    desarrollo de producto, armado de fichas técnicas, seguimiento de
+    producción y diseño textil. Trabajo con talleres, muestras, costos y
+    desarrollo de colecciones. Perfil creativo, organizado y orientado al
+    detalle.
+  bioEn: >-
+    Fashion designer graduated from FADU-UBA, with experience in product
+    development, technical spec sheets, production tracking and textile
+    design. Hands-on work with workshops, samples, costing and collection
+    development. Creative, organized and detail-oriented.
+  herramientas:
+    - nombre: Photoshop
+      nivel: avanzado
+    - nombre: Illustrator
+      nivel: avanzado
+    - nombre: Adobe Premiere
+      nivel: intermedio
+    - nombre: PowerPoint
+      nivel: intermedio
+    - nombre: Daz 3D
+      nivel: basico
+    - nombre: Excel
+      nivel: basico
+    - nombre: Shopify
+    - nombre: Tienda Nube
+    - nombre: Mercado Libre
+    - nombre: Iflow
+  idiomas:
+    - idioma: Español
+      idiomaEn: Spanish
+      nivel: Nativo
+      nivelEn: Native
+    - idioma: Inglés
+      idiomaEn: English
+      nivel: Oral bilingüe, escrito avanzado
+      nivelEn: Bilingual spoken, advanced written
+  linkedin: https://www.linkedin.com/in/meggie-von-der-heyde
