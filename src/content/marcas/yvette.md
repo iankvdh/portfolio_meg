@@ -4,10 +4,11 @@ nombre: Yvette
 categoria: Ropa interior
 categoriaEn: Underwear
 descripcion: >-
-  Ropa interior: básicos, conjuntos y corpiños con encaje para distintos
-  talles.
+  Ropa interior: básicos, conjuntos, encaje, corpiños y bombachas menstruales
+  para talles grandes. También producíamos ropa interior para Avon.
 descripcionEn: >-
-  Underwear: basics, sets and lace bras across a range of sizes.
+  Underwear: basics, sets, lace, bras and period underwear in plus sizes. We
+  also produced underwear for Avon.
 orden: 3
 fotos:
   - imagen: ../../assets/marcas/yvette/yvette-04.jpg
