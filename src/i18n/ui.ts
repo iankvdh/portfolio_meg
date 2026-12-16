@@ -6,8 +6,8 @@ import type { Idioma } from './idiomas';
  * campos `campo` (español) y `campoEn` (inglés).
  *
  * Ningún texto visible se escribe directo en un componente: va acá.
- * Los títulos van en minúscula y marcan entre asteriscos la palabra que va
- * en itálica (`selected *work*`); los arma `destacar()` de `src/lib/`.
+ * Los títulos van con mayúscula inicial y marcan entre asteriscos la palabra
+ * que va en itálica (`About *me*`); los arma `destacar()` de `src/lib/`.
  */
 const en = {
   'meta.descripcion':
@@ -27,7 +27,7 @@ const en = {
     'sportswear · underwear · tech packs · print design · product development',
   'trabajos.titulo': 'selected *work*',
   'trabajos.intro': 'Brands I have worked with, from sportswear to underwear.',
-  'trabajos.fichas': 'tech *packs*',
+  'trabajos.fichas': 'Tech *packs*',
   'trabajos.fichasIntro':
     'Technical sheets for production: measurements, trims, artwork placement and sample corrections.',
   'trabajos.deslizar': 'Swipe to see more',
@@ -37,18 +37,18 @@ const en = {
   'visor.cerrar': 'Close',
   'visor.anterior': 'Previous photo',
   'visor.siguiente': 'Next photo',
-  'sobre.titulo': 'about *me*',
+  'sobre.titulo': 'About *me*',
   'sobre.herramientas': 'Tools',
   'sobre.idiomas': 'Languages',
   'nivel.basico': 'Basic',
   'nivel.intermedio': 'Intermediate',
   'nivel.avanzado': 'Advanced',
-  'experiencia.titulo': 'professional *background*',
+  'experiencia.titulo': 'Professional *background*',
   'experiencia.laboral': 'Work experience',
   'experiencia.formacion': 'Education',
   'experiencia.actualidad': 'Present',
   'experiencia.descargarCv': 'Download CV (PDF)',
-  'contacto.titulo': "let's work *together*",
+  'contacto.titulo': "Let's work *together*",
   'contacto.intro':
     'Open to new projects and positions in fashion and textile design.',
   'contacto.boton': 'Write to me',
@@ -83,7 +83,7 @@ const es: Record<ClaveUi, string> = {
   'trabajos.titulo': 'trabajos *seleccionados*',
   'trabajos.intro':
     'Marcas con las que trabajé, del sportswear a la ropa interior.',
-  'trabajos.fichas': 'fichas *técnicas*',
+  'trabajos.fichas': 'Fichas *técnicas*',
   'trabajos.fichasIntro':
     'Fichas técnicas para producción: medidas, avíos, ubicación de artes y correcciones de muestras.',
   'trabajos.deslizar': 'Deslizá para ver más',
@@ -93,18 +93,18 @@ const es: Record<ClaveUi, string> = {
   'visor.cerrar': 'Cerrar',
   'visor.anterior': 'Foto anterior',
   'visor.siguiente': 'Foto siguiente',
-  'sobre.titulo': 'sobre *mí*',
+  'sobre.titulo': 'Sobre *mí*',
   'sobre.herramientas': 'Herramientas',
   'sobre.idiomas': 'Idiomas',
   'nivel.basico': 'Básico',
   'nivel.intermedio': 'Intermedio',
   'nivel.avanzado': 'Avanzado',
-  'experiencia.titulo': 'experiencia *profesional*',
+  'experiencia.titulo': 'Experiencia *profesional*',
   'experiencia.laboral': 'Experiencia laboral',
   'experiencia.formacion': 'Formación',
   'experiencia.actualidad': 'Actualidad',
   'experiencia.descargarCv': 'Descargar CV (PDF)',
-  'contacto.titulo': 'trabajemos *juntos*',
+  'contacto.titulo': 'Trabajemos *juntos*',
   'contacto.intro':
     'Abierta a nuevos proyectos y puestos en diseño de indumentaria y textil.',
   'contacto.boton': 'Escribime',

@@ -23,7 +23,7 @@ const {
 <Etiqueta
   id={id}
   data-split={split ? '' : undefined}
-  class:list={['font-display lowercase', clase]}
+  class:list={['font-display', clase]}
 >
   {destacar(texto).map((tramo) =>
     tramo.destacado ? <em>{tramo.texto}</em> : tramo.texto,
