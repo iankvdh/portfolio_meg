@@ -17,8 +17,8 @@ const perfil = await getPerfil();
 const [primera] = await getMarcas();
 const fotos = primera?.data.fotos.slice(0, 3) ?? [];
 
-// "meggie" arriba; "von der heyde" abajo, con el apellido en itálica.
-const [nombre = '', ...resto] = nombreSitio.toLowerCase().split(' ');
+// "Meggie" arriba; "von der Heyde" abajo, con el apellido en itálica.
+const [nombre = '', ...resto] = nombreSitio.split(' ');
 const apellido = resto.pop() ?? '';
 const particulas = resto.join(' ');
 
@@ -84,23 +84,18 @@ const capas = [
     <h1
       id="titulo-hero"
       data-split
-      class="mt-5 font-display text-[clamp(3rem,13.5vw,10.5rem)] leading-[0.85] tracking-tight lowercase"
+      class="mt-5 font-display text-[clamp(2.75rem,12.5vw,10rem)] leading-[1.05] tracking-tight"
     >
       <span class="block">{nombre}</span>
       <span class="block whitespace-nowrap">
         {particulas} <em>{apellido}</em>
       </span>
     </h1>
-    <div
+    <p
       data-reveal
-      class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs tracking-[0.25em] text-muted uppercase md:mt-12 md:text-sm"
+      class="mt-8 text-xs tracking-[0.25em] text-muted uppercase md:mt-12 md:text-sm"
     >
-      <span>{tr('hero.formacion')}</span>
-      <span
-        aria-hidden="true"
-        class="hidden h-px w-12 bg-muted/50 sm:block"
-      ></span>
-      <span class="hidden md:inline">{tr('hero.bajar')}</span>
-    </div>
+      {tr('hero.formacion')}
+    </p>
   </div>
 </section>

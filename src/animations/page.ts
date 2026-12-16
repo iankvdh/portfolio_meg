@@ -30,6 +30,8 @@ export function animatePage(root: ParentNode = document): () => void {
         duration: 1.1,
         ease: 'expo.out',
         stagger: 0.025,
+        // Sin máscaras al terminar: así no recortan descendentes ni itálicas.
+        onComplete: () => split.revert(),
       });
     });
 

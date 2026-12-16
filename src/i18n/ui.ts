@@ -23,7 +23,6 @@ const en = {
   'idioma.selector': 'Language',
   'hero.etiqueta': 'Portfolio',
   'hero.formacion': 'FADU · UBA · 2021',
-  'hero.bajar': 'Scroll to explore',
   'hero.cinta':
     'sportswear · underwear · tech packs · print design · product development',
   'trabajos.titulo': 'selected *work*',
@@ -79,7 +78,6 @@ const es: Record<ClaveUi, string> = {
   'idioma.selector': 'Idioma',
   'hero.etiqueta': 'Portfolio',
   'hero.formacion': 'FADU · UBA · 2021',
-  'hero.bajar': 'Deslizá para ver',
   'hero.cinta':
     'sportswear · ropa interior · fichas técnicas · diseño de estampas · desarrollo de producto',
   'trabajos.titulo': 'trabajos *seleccionados*',

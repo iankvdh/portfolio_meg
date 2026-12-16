@@ -112,6 +112,6 @@
  * un poco de aire para que no corte los descendentes (g, y) ni la itálica.
  */
 .letra-mask {
-  padding: 0 0.08em 0.2em;
-  margin: 0 -0.08em -0.2em;
+  padding: 0 0.1em 0.35em;
+  margin: 0 -0.1em -0.35em;
 }
