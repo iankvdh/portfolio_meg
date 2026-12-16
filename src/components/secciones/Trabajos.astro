@@ -1,6 +1,5 @@
 ---
 import BloqueMarca from './BloqueMarca.astro';
-import Titulo from '../Titulo.astro';
 import type { Idioma } from '../../i18n/idiomas';
 import { t } from '../../i18n/ui';
 import { getMarcas } from '../../lib/contenido';
@@ -19,24 +18,14 @@ const marcas = await getMarcas();
   data-seccion
   tabindex="-1"
   aria-labelledby="titulo-trabajos"
-  class="scroll-mt-16 pt-24 pb-24 outline-none md:pt-40 md:pb-40"
+  class="scroll-mt-0 pt-20 pb-24 outline-none md:pt-28 md:pb-40"
 >
-  <div class="grid gap-6 px-5 md:grid-cols-12 md:gap-8 md:px-12">
-    <Titulo
-      id="titulo-trabajos"
-      texto={tr('trabajos.titulo')}
-      split
-      class="text-[clamp(2.75rem,10vw,8.5rem)] leading-[0.85] tracking-tight md:col-span-8"
-    />
-    <p
-      data-reveal
-      class="max-w-sm text-muted md:col-span-4 md:self-end md:justify-self-end"
-    >
-      {tr('trabajos.intro')}
-    </p>
-  </div>
+  {/* Sin título visible: "Trabajos" en el menú lleva directo a la primera marca. */}
+  <h2 id="titulo-trabajos" class="sr-only">
+    {tr('trabajos.titulo')}
+  </h2>
 
-  <div class="mt-16 space-y-24 md:mt-28 md:space-y-40">
+  <div class="space-y-24 md:space-y-40">
     {marcas.map((marca, i) => (
       <BloqueMarca marca={marca} numero={i + 1} lang={lang} />
     ))}

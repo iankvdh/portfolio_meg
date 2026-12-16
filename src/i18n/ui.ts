@@ -25,8 +25,7 @@ const en = {
   'hero.formacion': 'FADU · UBA · 2021',
   'hero.cinta':
     'sportswear · underwear · tech packs · print design · product development',
-  'trabajos.titulo': 'selected *work*',
-  'trabajos.intro': 'Brands I have worked with, from sportswear to underwear.',
+  'trabajos.titulo': 'Work',
   'trabajos.fichas': 'Tech *packs*',
   'trabajos.fichasIntro':
     'Technical sheets for production: measurements, trims, artwork placement and sample corrections.',
@@ -80,9 +79,7 @@ const es: Record<ClaveUi, string> = {
   'hero.formacion': 'FADU · UBA · 2021',
   'hero.cinta':
     'sportswear · ropa interior · fichas técnicas · diseño de estampas · desarrollo de producto',
-  'trabajos.titulo': 'trabajos *seleccionados*',
-  'trabajos.intro':
-    'Marcas con las que trabajé, del sportswear a la ropa interior.',
+  'trabajos.titulo': 'Trabajos',
   'trabajos.fichas': 'Fichas *técnicas*',
   'trabajos.fichasIntro':
     'Fichas técnicas para producción: medidas, avíos, ubicación de artes y correcciones de muestras.',
