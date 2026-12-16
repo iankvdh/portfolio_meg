@@ -65,12 +65,13 @@ const idTitulo = `marca-${marca.id}`;
   </header>
 
   {/*
-    Galería: en celular y tablet se desliza con el dedo (scroll-snap); en
-    escritorio la fila se fija y avanza con el scroll (animations/galeria.ts).
+    Galería: gira sola, se para con el mouse encima y se mueve a mano con el
+    dedo, el trackpad o arrastrando (animations/galeria.ts).
   */}
   <div
     data-galeria
-    class="mt-8 snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] md:mt-12 [&::-webkit-scrollbar]:hidden"
+    data-lenis-prevent-horizontal
+    class="mt-8 overflow-x-auto overscroll-x-contain [scrollbar-width:none] md:mt-12 [&::-webkit-scrollbar]:hidden"
   >
     <ul
       data-galeria-pista
@@ -78,7 +79,7 @@ const idTitulo = `marca-${marca.id}`;
       class="flex w-max gap-3 px-5 md:gap-6 md:px-12"
     >
       {fotos.map((foto, i) => (
-        <li class="shrink-0 snap-start scroll-ml-5">
+        <li class="shrink-0">
           <button
             type="button"
             data-visor-abrir

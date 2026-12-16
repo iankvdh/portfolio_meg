@@ -121,8 +121,6 @@ const esPortadaEn = pathname === '/';
 
   document.addEventListener('astro:page-load', () => {
     startSmoothScroll();
-    // Las galerías van primero: su pin agrega espacio y los ScrollTriggers
-    // que se crean después ya lo tienen en cuenta.
     cleanups = [
       initGalerias(document),
       animarHero(document),
