@@ -6,7 +6,9 @@ import { pauseSmoothScroll, prefersReducedMotion } from './smoothScroll';
  *
  * Cada miniatura es un botón `[data-visor-abrir]` con `data-grande` (la
  * versión grande) y `data-alt`; el grupo que se recorre con las flechas es
- * su `[data-visor-grupo]` más cercano. La foto crece desde la miniatura
+ * su `[data-visor-grupo]` más cercano, sin las copias que agrega el
+ * carrusel (`[data-clon]`): una copia abre su original (`data-indice`).
+ * Escucha los clics en el documento, así sirve también para las copias. La foto crece desde la miniatura
  * (FLIP con transform); se cambia con las flechas del teclado o de la
  * pantalla, o deslizando con el dedo; Esc cierra y el foco vuelve a la
  * miniatura. Con `prefers-reduced-motion` abre sin animar.
@@ -21,9 +23,6 @@ export function initVisor(root: ParentNode = document): () => void {
   const imagen: HTMLImageElement = imagenEncontrada;
   const texto = dialogo.querySelector<HTMLElement>('[data-visor-texto]');
   const contador = dialogo.querySelector<HTMLElement>('[data-visor-contador]');
-  const botones = [
-    ...root.querySelectorAll<HTMLButtonElement>('[data-visor-abrir]'),
-  ];
 
   let grupo: HTMLButtonElement[] = [];
   let indice = 0;
@@ -61,24 +60,28 @@ export function initVisor(root: ParentNode = document): () => void {
     );
   }
 
-  async function abrir(boton: HTMLButtonElement) {
-    const contenedor = boton.closest('[data-visor-grupo]');
+  async function abrir(tocado: HTMLButtonElement) {
+    const contenedor = tocado.closest('[data-visor-grupo]');
     grupo = contenedor
       ? [
           ...contenedor.querySelectorAll<HTMLButtonElement>(
-            '[data-visor-abrir]',
+            '[data-visor-abrir]:not([data-clon])',
           ),
         ]
-      : [boton];
-    abiertoDesde = boton;
-    cargar(grupo.indexOf(boton));
+      : [tocado];
+    const boton = tocado.hasAttribute('data-clon')
+      ? (grupo[Number(tocado.dataset.indice)] ?? tocado)
+      : tocado;
+    abiertoDesde = tocado;
+    cargar(Math.max(0, grupo.indexOf(boton)));
     dialogo.showModal();
     pauseSmoothScroll(true);
     if (prefersReducedMotion()) return;
 
     // FLIP: la foto arranca con el tamaño y la posición de la miniatura.
     await imagen.decode().catch(() => {});
-    const miniatura = boton.querySelector('img') ?? boton;
+    // Sale desde la miniatura que se tocó (puede ser una copia).
+    const miniatura = tocado.querySelector('img') ?? tocado;
     const desde = miniatura.getBoundingClientRect();
     const hasta = imagen.getBoundingClientRect();
     if (!hasta.width) return;
@@ -98,8 +101,14 @@ export function initVisor(root: ParentNode = document): () => void {
     );
   }
 
-  const alTocarMiniatura = (e: Event) =>
-    void abrir(e.currentTarget as HTMLButtonElement);
+  const alTocarMiniatura = (e: MouseEvent) => {
+    const boton = (e.target as Element | null)?.closest<HTMLButtonElement>(
+      '[data-visor-abrir]',
+    );
+    // El carrusel marca `data-arrastrado` si el clic terminó un arrastre.
+    if (!boton || boton.closest('[data-arrastrado]')) return;
+    void abrir(boton);
+  };
   const alTocarDialogo = (e: MouseEvent) => {
     const destino = e.target as Element;
     if (destino.closest('[data-visor-cerrar]')) dialogo.close();
@@ -129,7 +138,7 @@ export function initVisor(root: ParentNode = document): () => void {
     abiertoDesde?.focus({ preventScroll: true });
   };
 
-  botones.forEach((b) => b.addEventListener('click', alTocarMiniatura));
+  document.addEventListener('click', alTocarMiniatura);
   dialogo.addEventListener('click', alTocarDialogo);
   dialogo.addEventListener('keydown', alTocarTecla);
   dialogo.addEventListener('close', alCerrar);
@@ -137,7 +146,7 @@ export function initVisor(root: ParentNode = document): () => void {
   imagen.addEventListener('pointerup', alTerminarToque);
 
   return () => {
-    botones.forEach((b) => b.removeEventListener('click', alTocarMiniatura));
+    document.removeEventListener('click', alTocarMiniatura);
     dialogo.removeEventListener('click', alTocarDialogo);
     dialogo.removeEventListener('keydown', alTocarTecla);
     dialogo.removeEventListener('close', alCerrar);

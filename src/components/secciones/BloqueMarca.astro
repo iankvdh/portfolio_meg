@@ -1,9 +1,10 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { getImage, Image } from 'astro:assets';
+import { Image } from 'astro:assets';
 import Titulo from '../Titulo.astro';
 import type { Idioma } from '../../i18n/idiomas';
 import { t } from '../../i18n/ui';
+import { conGrande } from '../../lib/imagenes';
 import { periodo, traducir, traducirOpcional } from '../../lib/localizar';
 
 interface Props {
@@ -16,24 +17,8 @@ const { marca, numero, lang } = Astro.props;
 const tr = t(lang);
 const { data } = marca;
 
-type Foto = (typeof data.fotos)[number];
-
-/** Suma a cada foto la versión grande que abre el visor. */
-async function conGrande(fotos: Foto[], ancho: number) {
-  return Promise.all(
-    fotos.map(async (foto) => {
-      const grande = await getImage({
-        src: foto.imagen,
-        width: Math.min(ancho, foto.imagen.width),
-        format: 'webp',
-      });
-      return { ...foto, alt: traducir(foto, 'alt', lang), grande: grande.src };
-    }),
-  );
-}
-
-const fotos = await conGrande(data.fotos, 2000);
-const fichas = await conGrande(data.fichas, 2600);
+const fotos = await conGrande(data.fotos, 2000, lang);
+const fichas = await conGrande(data.fichas, 2600, lang);
 
 const datos = [
   traducir(data, 'categoria', lang),

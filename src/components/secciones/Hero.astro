@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import type { Idioma } from '../../i18n/idiomas';
 import { t } from '../../i18n/ui';
 import { getMarcas, getPerfil } from '../../lib/contenido';
+import { conGrande } from '../../lib/imagenes';
 import { traducir } from '../../lib/localizar';
 import { nombreSitio } from '../../lib/sitio';
 
@@ -15,7 +16,11 @@ const tr = t(lang);
 const perfil = await getPerfil();
 // El collage usa las tres primeras fotos de la primera marca (Touche Sport).
 const [primera] = await getMarcas();
-const fotos = primera?.data.fotos.slice(0, 3) ?? [];
+const fotos = await conGrande(
+  primera?.data.fotos.slice(0, 3) ?? [],
+  2000,
+  lang,
+);
 
 // "Meggie" arriba; "von der Heyde" abajo, con el apellido en itálica.
 const [nombre = '', ...resto] = nombreSitio.split(' ');
@@ -45,8 +50,14 @@ const capas = [
   aria-labelledby="titulo-hero"
   class="relative flex flex-col overflow-hidden px-5 pt-24 pb-12 md:min-h-[min(100dvh,62rem)] md:flex-row md:items-end md:px-12 md:pt-28 md:pb-16"
 >
-  {/* Collage: en celular, una sola foto debajo del nombre. */}
-  <div class="relative order-last mt-10 ml-auto w-[78%] max-w-sm md:absolute md:inset-y-24 md:right-12 md:mt-0 md:w-[48%] md:max-w-none lg:w-[44%]">
+  {/*
+    Collage: en celular, una sola foto debajo del nombre. Cada foto abre el
+    visor; el botón va adentro de las capas que se mueven.
+  */}
+  <div
+    data-visor-grupo
+    class="relative order-last mt-10 ml-auto w-[78%] max-w-sm md:absolute md:inset-y-24 md:right-12 md:mt-0 md:w-[48%] md:max-w-none lg:w-[44%]"
+  >
     {fotos.map((foto, i) => (
       <figure
         data-capa
@@ -59,15 +70,25 @@ const capas = [
       >
         <div data-capa-mouse>
           <div data-capa-entrada class="overflow-hidden bg-blush">
-            <Image
-              src={foto.imagen}
-              alt={traducir(foto, 'alt', lang)}
-              widths={[400, 640, 900, 1200]}
-              sizes="(min-width: 768px) 26vw, 78vw"
-              loading={i === 0 ? 'eager' : 'lazy'}
-              fetchpriority={i === 0 ? 'high' : 'auto'}
-              class="aspect-2/3 w-full object-cover"
-            />
+            <button
+              type="button"
+              data-visor-abrir
+              data-grande={foto.grande}
+              data-alt={foto.alt}
+              data-cursor-ver
+              aria-label={`${tr('trabajos.ampliar')}: ${foto.alt}`}
+              class="block w-full cursor-zoom-in"
+            >
+              <Image
+                src={foto.imagen}
+                alt=""
+                widths={[400, 640, 900, 1200]}
+                sizes="(min-width: 768px) 26vw, 78vw"
+                loading={i === 0 ? 'eager' : 'lazy'}
+                fetchpriority={i === 0 ? 'high' : 'auto'}
+                class="aspect-2/3 w-full object-cover"
+              />
+            </button>
           </div>
         </div>
       </figure>
