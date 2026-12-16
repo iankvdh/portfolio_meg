@@ -22,6 +22,8 @@ export function animatePage(root: ParentNode = document): () => void {
       const split = SplitText.create(el, {
         type: 'chars,words',
         mask: 'chars',
+        // La máscara de cada letra se llama `letra-mask` (ver global.css).
+        charsClass: 'letra',
       });
       gsap.from(split.chars, {
         yPercent: 110,
@@ -37,7 +39,7 @@ export function animatePage(root: ParentNode = document): () => void {
         opacity: 0,
         duration: 1,
         ease: 'power3.out',
-        scrollTrigger: { trigger: el, start: 'top 85%' },
+        scrollTrigger: { trigger: el, start: 'top 95%' },
       });
     });
   });

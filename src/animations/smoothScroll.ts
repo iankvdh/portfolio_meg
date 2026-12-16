@@ -43,3 +43,19 @@ export function stopSmoothScroll(): void {
   lenis.destroy();
   lenis = null;
 }
+
+/**
+ * Lleva el scroll hasta un elemento: con Lenis si está activo y, si no, con
+ * el scroll nativo (que respeta el `scroll-margin-top` de las secciones).
+ */
+export function scrollAElemento(el: HTMLElement): void {
+  if (lenis) {
+    const margen = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+    lenis.scrollTo(el, { offset: -margen });
+    return;
+  }
+  el.scrollIntoView({
+    behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+    block: 'start',
+  });
+}

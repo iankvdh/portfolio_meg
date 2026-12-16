@@ -83,7 +83,7 @@ export function initMenu(root: ParentNode = document): () => void {
     if ((e.target as Element).closest('a')) cerrar(false);
   };
   // Si se agranda la ventana con el menú abierto, se cierra.
-  const escritorio = window.matchMedia('(min-width: 768px)');
+  const escritorio = window.matchMedia('(min-width: 1024px)');
   const alCambiarTamanio = () => {
     if (escritorio.matches) cerrar(false);
   };
