@@ -1,0 +1,31 @@
+---
+import { destacar } from '../lib/destacar';
+
+interface Props {
+  /** Texto de `ui.ts`, con la palabra destacada entre asteriscos. */
+  texto: string;
+  as?: 'h1' | 'h2' | 'h3' | 'h4';
+  id?: string;
+  class?: string;
+  /** Entrada letra por letra (`data-split`). */
+  split?: boolean;
+}
+
+const {
+  texto,
+  as: Etiqueta = 'h2',
+  id,
+  class: clase,
+  split = false,
+} = Astro.props;
+---
+
+<Etiqueta
+  id={id}
+  data-split={split ? '' : undefined}
+  class:list={['font-display lowercase', clase]}
+>
+  {destacar(texto).map((tramo) =>
+    tramo.destacado ? <em>{tramo.texto}</em> : tramo.texto,
+  )}
+</Etiqueta>

@@ -1,0 +1,106 @@
+---
+import { Image } from 'astro:assets';
+import type { Idioma } from '../../i18n/idiomas';
+import { t } from '../../i18n/ui';
+import { getMarcas, getPerfil } from '../../lib/contenido';
+import { traducir } from '../../lib/localizar';
+import { nombreSitio } from '../../lib/sitio';
+
+interface Props {
+  lang: Idioma;
+}
+
+const { lang } = Astro.props;
+const tr = t(lang);
+const perfil = await getPerfil();
+// El collage usa las tres primeras fotos de la primera marca (Touche Sport).
+const [primera] = await getMarcas();
+const fotos = primera?.data.fotos.slice(0, 3) ?? [];
+
+// "meggie" arriba; "von der heyde" abajo, con el apellido en itálica.
+const [nombre = '', ...resto] = nombreSitio.toLowerCase().split(' ');
+const apellido = resto.pop() ?? '';
+const particulas = resto.join(' ');
+
+// Posición y profundidad de cada capa del collage (en escritorio). La
+// profundidad multiplica el movimiento con el mouse y con el scroll.
+const capas = [
+  {
+    clase: 'md:top-0 md:right-0 md:w-[56%] md:z-10',
+    profundidad: 1,
+  },
+  {
+    clase: 'md:top-[16%] md:left-0 md:w-[38%] md:z-20',
+    profundidad: 1.8,
+  },
+  {
+    clase: 'md:right-[30%] md:bottom-0 md:w-[32%] md:z-30',
+    profundidad: 2.6,
+  },
+];
+---
+
+<section
+  data-hero
+  aria-labelledby="titulo-hero"
+  class="relative flex flex-col overflow-hidden px-5 pt-24 pb-12 md:min-h-[min(100dvh,62rem)] md:flex-row md:items-end md:px-12 md:pt-28 md:pb-16"
+>
+  {/* Collage: en celular, una sola foto debajo del nombre. */}
+  <div class="relative order-last mt-10 ml-auto w-[78%] max-w-sm md:absolute md:inset-y-24 md:right-12 md:mt-0 md:w-[48%] md:max-w-none lg:w-[44%]">
+    {fotos.map((foto, i) => (
+      <figure
+        data-capa
+        data-profundidad={capas[i]?.profundidad}
+        class:list={[
+          'md:absolute',
+          i > 0 && 'hidden md:block',
+          capas[i]?.clase,
+        ]}
+      >
+        <div data-capa-mouse>
+          <div data-capa-entrada class="overflow-hidden bg-blush">
+            <Image
+              src={foto.imagen}
+              alt={traducir(foto, 'alt', lang)}
+              widths={[400, 640, 900, 1200]}
+              sizes="(min-width: 768px) 26vw, 78vw"
+              loading={i === 0 ? 'eager' : 'lazy'}
+              fetchpriority={i === 0 ? 'high' : 'auto'}
+              class="aspect-2/3 w-full object-cover"
+            />
+          </div>
+        </div>
+      </figure>
+    ))}
+  </div>
+
+  <div class="relative z-40 md:max-w-[62%]">
+    <p
+      data-reveal
+      class="text-xs tracking-[0.25em] text-muted uppercase md:text-sm"
+    >
+      {traducir(perfil, 'rol', lang)}
+    </p>
+    <h1
+      id="titulo-hero"
+      data-split
+      class="mt-5 font-display text-[clamp(3rem,13.5vw,10.5rem)] leading-[0.85] tracking-tight lowercase"
+    >
+      <span class="block">{nombre}</span>
+      <span class="block whitespace-nowrap">
+        {particulas} <em>{apellido}</em>
+      </span>
+    </h1>
+    <div
+      data-reveal
+      class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs tracking-[0.25em] text-muted uppercase md:mt-12 md:text-sm"
+    >
+      <span>{tr('hero.formacion')}</span>
+      <span
+        aria-hidden="true"
+        class="hidden h-px w-12 bg-muted/50 sm:block"
+      ></span>
+      <span class="hidden md:inline">{tr('hero.bajar')}</span>
+    </div>
+  </div>
+</section>

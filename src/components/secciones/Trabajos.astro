@@ -1,0 +1,97 @@
+---
+import BloqueMarca from './BloqueMarca.astro';
+import Titulo from '../Titulo.astro';
+import type { Idioma } from '../../i18n/idiomas';
+import { t } from '../../i18n/ui';
+import { getMarcas } from '../../lib/contenido';
+
+interface Props {
+  lang: Idioma;
+}
+
+const { lang } = Astro.props;
+const tr = t(lang);
+const marcas = await getMarcas();
+---
+
+<section
+  id="work"
+  data-seccion
+  tabindex="-1"
+  aria-labelledby="titulo-trabajos"
+  class="scroll-mt-16 pt-24 pb-24 outline-none md:pt-40 md:pb-40"
+>
+  <div class="grid gap-6 px-5 md:grid-cols-12 md:gap-8 md:px-12">
+    <Titulo
+      id="titulo-trabajos"
+      texto={tr('trabajos.titulo')}
+      split
+      class="text-[clamp(2.75rem,10vw,8.5rem)] leading-[0.85] tracking-tight md:col-span-8"
+    />
+    <p
+      data-reveal
+      class="max-w-sm text-muted md:col-span-4 md:self-end md:justify-self-end"
+    >
+      {tr('trabajos.intro')}
+    </p>
+  </div>
+
+  <div class="mt-16 space-y-24 md:mt-28 md:space-y-40">
+    {marcas.map((marca, i) => (
+      <BloqueMarca marca={marca} numero={i + 1} lang={lang} />
+    ))}
+  </div>
+
+  {/* Visor a pantalla completa (animations/visor.ts). */}
+  <dialog
+    data-visor
+    aria-label={tr('visor.titulo')}
+    class="m-0 h-dvh max-h-none w-screen max-w-none bg-ink/95 p-0 text-paper backdrop:bg-ink/80"
+  >
+    <div class="flex h-full flex-col">
+      <div class="flex items-center justify-between gap-4 px-3 py-2 md:px-8">
+        <p
+          data-visor-contador
+          class="px-2 text-sm tabular-nums"
+          aria-live="polite"
+        ></p>
+        <button
+          type="button"
+          data-visor-cerrar
+          class="inline-flex min-h-11 min-w-11 items-center justify-center px-2 text-sm tracking-wide uppercase"
+        >
+          {tr('visor.cerrar')}
+        </button>
+      </div>
+      <figure class="relative flex min-h-0 flex-1 flex-col items-center justify-center gap-3 px-3 pb-4 md:px-24">
+        <img
+          data-visor-imagen
+          alt=""
+          class="max-h-full min-h-0 max-w-full touch-pan-y object-contain select-none"
+          draggable="false"
+        />
+        <figcaption
+          data-visor-texto
+          aria-hidden="true"
+          class="max-w-prose text-center text-sm text-paper/75"
+        ></figcaption>
+        <button
+          type="button"
+          data-visor-anterior
+          aria-label={tr('visor.anterior')}
+          class="absolute top-1/2 left-1 inline-flex min-h-11 min-w-11 -translate-y-1/2 items-center justify-center rounded-full bg-ink/50 text-2xl md:left-6 md:bg-transparent"
+        >
+          ←
+        </button>
+        <button
+          type="button"
+          data-visor-siguiente
+          aria-label={tr('visor.siguiente')}
+          class="absolute top-1/2 right-1 inline-flex min-h-11 min-w-11 -translate-y-1/2 items-center justify-center rounded-full bg-ink/50 text-2xl md:right-6 md:bg-transparent"
+        >
+          →
+        </button>
+      </figure>
+    </div>
+  </dialog>
+</section>

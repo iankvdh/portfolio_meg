@@ -1,0 +1,167 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getImage, Image } from 'astro:assets';
+import Titulo from '../Titulo.astro';
+import type { Idioma } from '../../i18n/idiomas';
+import { t } from '../../i18n/ui';
+import { periodo, traducir, traducirOpcional } from '../../lib/localizar';
+
+interface Props {
+  marca: CollectionEntry<'marcas'>;
+  numero: number;
+  lang: Idioma;
+}
+
+const { marca, numero, lang } = Astro.props;
+const tr = t(lang);
+const { data } = marca;
+
+type Foto = (typeof data.fotos)[number];
+
+/** Suma a cada foto la versión grande que abre el visor. */
+async function conGrande(fotos: Foto[], ancho: number) {
+  return Promise.all(
+    fotos.map(async (foto) => {
+      const grande = await getImage({
+        src: foto.imagen,
+        width: Math.min(ancho, foto.imagen.width),
+        format: 'webp',
+      });
+      return { ...foto, alt: traducir(foto, 'alt', lang), grande: grande.src };
+    }),
+  );
+}
+
+const fotos = await conGrande(data.fotos, 2000);
+const fichas = await conGrande(data.fichas, 2600);
+
+const datos = [
+  traducir(data, 'categoria', lang),
+  data.empresa !== data.nombre ? data.empresa : undefined,
+  traducirOpcional(data, 'puesto', lang),
+  data.desde
+    ? periodo(data.desde, data.hasta, tr('experiencia.actualidad'))
+    : undefined,
+].filter(Boolean);
+const idTitulo = `marca-${marca.id}`;
+---
+
+<article aria-labelledby={idTitulo} class="border-t border-ink/15 pt-6">
+  <header class="grid gap-6 px-5 md:grid-cols-12 md:gap-8 md:px-12">
+    <p class="text-xs text-muted tabular-nums md:col-span-1 md:text-sm">
+      {String(numero).padStart(2, '0')}
+    </p>
+    <div data-reveal class="md:col-span-6">
+      <h3
+        id={idTitulo}
+        class="font-display text-[clamp(2.5rem,8vw,6rem)] leading-[0.9] tracking-tight lowercase"
+      >
+        {data.nombre}
+      </h3>
+      <ul class="mt-4 flex flex-col gap-1 text-xs md:flex-row md:flex-wrap md:gap-x-3 tracking-[0.2em] text-muted uppercase md:text-sm">
+        {datos.map((dato, i) => (
+          <li class="flex items-center gap-3">
+            {i > 0 && (
+              <span aria-hidden="true" class="hidden md:inline">
+                ·
+              </span>
+            )}
+            {dato}
+          </li>
+        ))}
+      </ul>
+    </div>
+    <p
+      data-reveal
+      class="max-w-prose text-lg leading-relaxed md:col-span-5 md:self-end"
+    >
+      {traducir(data, 'descripcion', lang)}
+    </p>
+  </header>
+
+  {/*
+    Galería: en celular y tablet se desliza con el dedo (scroll-snap); en
+    escritorio la fila se fija y avanza con el scroll (animations/galeria.ts).
+  */}
+  <div
+    data-galeria
+    class="mt-8 snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] md:mt-12 [&::-webkit-scrollbar]:hidden"
+  >
+    <ul
+      data-galeria-pista
+      data-visor-grupo
+      class="flex w-max gap-3 px-5 md:gap-6 md:px-12"
+    >
+      {fotos.map((foto, i) => (
+        <li class="shrink-0 snap-start scroll-ml-5">
+          <button
+            type="button"
+            data-visor-abrir
+            data-grande={foto.grande}
+            data-alt={foto.alt}
+            data-cursor-ver
+            aria-label={`${tr('trabajos.ampliar')}: ${foto.alt}`}
+            class="block cursor-zoom-in overflow-hidden bg-blush"
+          >
+            <Image
+              src={foto.imagen}
+              alt=""
+              widths={[360, 560, 800, 1100]}
+              sizes="(min-width: 768px) 44vh, 72vw"
+              loading={numero === 1 && i < 2 ? 'eager' : 'lazy'}
+              class="block h-[min(108vw,68svh)] w-auto max-w-[86vw] object-cover md:h-[min(66vh,46rem)] md:max-w-none"
+            />
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <p class="mt-3 px-5 text-xs tracking-[0.2em] text-muted uppercase md:hidden">
+    {tr('trabajos.deslizar')} →
+  </p>
+
+  {fichas.length > 0 && (
+    <section
+      aria-labelledby={`${idTitulo}-fichas`}
+      class="mt-16 px-5 md:mt-24 md:px-12"
+    >
+      <div class="grid gap-4 md:grid-cols-12 md:gap-8">
+        <Titulo
+          as="h4"
+          id={`${idTitulo}-fichas`}
+          texto={tr('trabajos.fichas')}
+          class="text-[clamp(1.75rem,4vw,3rem)] leading-none md:col-span-4 md:col-start-2"
+        />
+        <p class="max-w-prose text-muted md:col-span-5 md:col-start-8">
+          {tr('trabajos.fichasIntro')}
+        </p>
+      </div>
+      <ul
+        data-visor-grupo
+        class="mt-8 grid grid-cols-2 gap-3 md:mt-12 md:grid-cols-3 md:gap-6"
+      >
+        {fichas.map((ficha) => (
+          <li data-reveal>
+            <button
+              type="button"
+              data-visor-abrir
+              data-grande={ficha.grande}
+              data-alt={ficha.alt}
+              data-cursor-ver
+              aria-label={`${tr('trabajos.ampliar')}: ${ficha.alt}`}
+              class="block w-full cursor-zoom-in overflow-hidden border border-ink/10 bg-white"
+            >
+              <Image
+                src={ficha.imagen}
+                alt=""
+                widths={[400, 700, 1000]}
+                sizes="(min-width: 768px) 30vw, 46vw"
+                class="aspect-[1.414] w-full object-cover"
+              />
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</article>
