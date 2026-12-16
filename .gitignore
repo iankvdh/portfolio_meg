@@ -35,3 +35,6 @@ coverage/
 
 # documentos privados (CV con datos personales): nunca al repo público
 privado/
+
+# fotos originales de Meg (pesadas): al repo van las optimizadas de src/assets/
+fotos/
