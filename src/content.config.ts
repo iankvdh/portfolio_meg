@@ -15,33 +15,36 @@ import { z } from 'astro/zod';
 
 const texto = z.string().min(1);
 
-const colecciones = defineCollection({
+/**
+ * Un bloque por marca en "Selected work". Empresa, puesto y años son
+ * opcionales: sólo se cargan si están confirmados (en Playboy e Yvette,
+ * todavía no).
+ */
+const marcas = defineCollection({
   // Las rutas de imágenes son relativas al archivo .md.
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/colecciones' }),
-  schema: ({ image }) =>
-    z.object({
-      titulo: texto,
-      tituloEn: texto,
-      anio: z.number().int().min(2000).max(2100),
-      /** Una o dos líneas: se usa en la grilla y en la vista previa del link. */
+  loader: glob({ pattern: '**/*.md', base: './src/content/marcas' }),
+  schema: ({ image }) => {
+    const foto = z.object({ imagen: image(), alt: texto, altEn: texto });
+    return z.object({
+      nombre: texto,
+      categoria: texto,
+      categoriaEn: texto,
+      empresa: z.string().optional(),
+      puesto: z.string().optional(),
+      puestoEn: z.string().optional(),
+      desde: z.number().int().min(2000).max(2100).optional(),
+      hasta: z.number().int().min(2000).max(2100).optional(),
+      /** Una o dos líneas. */
       descripcion: texto,
       descripcionEn: texto,
-      /** Texto largo de la colección. Los párrafos se separan con una línea en blanco. */
-      texto: z.string().default(''),
-      textoEn: z.string().default(''),
-      portada: image(),
-      portadaAlt: texto,
-      portadaAltEn: texto,
-      galeria: z
-        .array(z.object({ imagen: image(), alt: texto, altEn: texto }))
-        .default([]),
-      /** Créditos de foto, modelo, estilismo. Opcional. */
-      creditos: z.string().optional(),
-      creditosEn: z.string().optional(),
-      /** Menor = aparece antes. Sin orden, van al final por año. */
-      orden: z.number().int().optional(),
-      destacada: z.boolean().default(false),
-    }),
+      /** Las tres primeras de la primera marca también van en la portada. */
+      fotos: z.array(foto).min(1),
+      /** Fichas técnicas: se muestran abajo del bloque. */
+      fichas: z.array(foto).default([]),
+      /** Menor = aparece antes. */
+      orden: z.number().int(),
+    });
+  },
 });
 
 /** Años del CV: sin `hasta` significa "hasta hoy". */
@@ -80,6 +83,9 @@ const perfil = defineCollection({
   schema: z.object({
     rol: texto,
     rolEn: texto,
+    /** Una línea para la portada. */
+    resumen: texto,
+    resumenEn: texto,
     bio: texto,
     bioEn: texto,
     herramientas: z.array(
@@ -99,6 +105,7 @@ const perfil = defineCollection({
     // Contacto: lo que no esté cargado no se muestra.
     email: z.email().optional(),
     instagram: z.url().optional(),
+    behance: z.url().optional(),
     linkedin: z.url().optional(),
     /** PDF del CV dentro de `public/` (por ejemplo `/cv/cv-es.pdf`). Sin ruta no hay botón. */
     cvPdf: z.string().startsWith('/').optional(),
@@ -106,4 +113,4 @@ const perfil = defineCollection({
   }),
 });
 
-export const collections = { colecciones, experiencia, formacion, perfil };
+export const collections = { marcas, experiencia, formacion, perfil };

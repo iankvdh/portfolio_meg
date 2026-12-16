@@ -1,5 +1,5 @@
 # Experiencia laboral, tomada del CV (texto unificado entre ES y EN y con las
-# erratas corregidas; pendiente de confirmar con Meg). Sin `hasta` = "hasta hoy".
+# erratas corregidas, revisado por Meg). Sin `hasta` = "hasta hoy".
 - id: touche-sport
   orden: 1
   empresa: Touche Sport
@@ -9,13 +9,11 @@
   puestoEn: Fashion Designer
   descripcion: >-
     Desarrollo de colecciones de ropa deportiva. Elaboración de fichas
-    técnicas. Diseño de estampados. Modificación, escalado y ajustes de
-    moldería. Aprobación, corrección y seguimiento de muestras de
-    preproducción.
+    técnicas. Diseño de estampados. Aprobación, corrección y seguimiento de
+    muestras de preproducción.
   descripcionEn: >-
     Sportswear collection development. Technical spec sheets (tech packs).
-    Print and pattern design. Pattern modification, grading and fitting.
-    Approval, correction and tracking of pre-production samples.
+    Print and pattern design. Approval, correction and tracking of pre-production samples.
 
 - id: romanaca
   orden: 2

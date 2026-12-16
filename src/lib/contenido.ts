@@ -1,6 +1,6 @@
 import { getCollection, getEntry } from 'astro:content';
 import type { ClaveUi } from '../i18n/ui';
-import { ordenarColecciones } from './colecciones';
+import { ordenarMarcas } from './marcas';
 
 /**
  * Lecturas de contenido que usan varias páginas. A diferencia del resto de
@@ -8,8 +8,8 @@ import { ordenarColecciones } from './colecciones';
  * cubre el build.
  */
 
-export async function getColecciones() {
-  return ordenarColecciones(await getCollection('colecciones'));
+export async function getMarcas() {
+  return ordenarMarcas(await getCollection('marcas'));
 }
 
 export async function getPerfil() {
@@ -28,9 +28,14 @@ export async function getFormacion() {
   return items.map((i) => i.data).sort((a, b) => a.orden - b.orden);
 }
 
-type Contacto = { email?: string; instagram?: string; linkedin?: string };
+type Contacto = {
+  email?: string | undefined;
+  instagram?: string | undefined;
+  linkedin?: string | undefined;
+  behance?: string | undefined;
+};
 
-/** Links de contacto que estén cargados, en orden: mail, Instagram, LinkedIn. */
+/** Links de contacto que estén cargados, en orden: mail, LinkedIn, Behance, Instagram. */
 export function linksDeContacto(
   perfil: Contacto,
   tr: (clave: ClaveUi) => string,
@@ -42,32 +47,23 @@ export function linksDeContacto(
       href: `mailto:${perfil.email}`,
       externo: false,
     });
-  if (perfil.instagram)
-    links.push({
-      etiqueta: tr('contacto.instagram'),
-      href: perfil.instagram,
-      externo: true,
-    });
   if (perfil.linkedin)
     links.push({
       etiqueta: tr('contacto.linkedin'),
       href: perfil.linkedin,
       externo: true,
     });
+  if (perfil.behance)
+    links.push({
+      etiqueta: tr('contacto.behance'),
+      href: perfil.behance,
+      externo: true,
+    });
+  if (perfil.instagram)
+    links.push({
+      etiqueta: tr('contacto.instagram'),
+      href: perfil.instagram,
+      externo: true,
+    });
   return links;
-}
-
-/**
- * `getStaticPaths` de las páginas de colección (iguales en los dos idiomas):
- * cada una recibe también la siguiente, para el link del final.
- */
-export async function pathsColecciones() {
-  const colecciones = await getColecciones();
-  return colecciones.map((coleccion, i) => ({
-    params: { slug: coleccion.id },
-    props: {
-      coleccion,
-      siguiente: colecciones[(i + 1) % colecciones.length],
-    },
-  }));
 }
