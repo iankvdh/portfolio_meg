@@ -1,17 +1,26 @@
 @import 'tailwindcss';
+/* Fuentes autoalojadas (font-display: swap). Fraunces con los ejes de peso y
+   SOFT (letras más redondeadas, más boho); Manrope para el texto. */
+@import '@fontsource-variable/fraunces/soft.css';
+@import '@fontsource-variable/fraunces/soft-italic.css';
+@import '@fontsource-variable/manrope/wght.css';
 
 /*
- * Tokens de diseño. Son provisorios: se definen con la diseñadora.
+ * Tokens de diseño, definidos con las respuestas de Meg: pasteles cálidos
+ * sacados de los fondos de sus fotos (nada de verdes, lilas ni celestes),
+ * serif editorial y títulos en minúscula.
+ * Contraste AA: ink y muted sobre paper y blush; accent sobre paper y blush.
  * Tailwind genera las clases a partir de acá (bg-paper, text-ink, font-display…).
  */
 @theme {
-  --color-paper: #f4f1ec;
-  --color-ink: #141414;
-  --color-muted: #6b6560;
-  --color-accent: #b4532a;
+  --color-paper: #f7f0e8; /* crema */
+  --color-blush: #ecd6cb; /* rosa empolvado (fondo de las fotos de Touche) */
+  --color-ink: #2a1d19; /* cacao */
+  --color-muted: #6e5e56;
+  --color-accent: #a3345a; /* frambuesa (el cerise de T.S Active) */
 
-  --font-display: 'Times New Roman', Georgia, serif;
-  --font-body: ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-body: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
@@ -19,6 +28,17 @@
     background: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-body);
+  }
+
+  /* Títulos: Fraunces suave, en minúscula (pedido de Meg). */
+  .font-display {
+    font-variation-settings: 'SOFT' 100;
+  }
+
+  /* La palabra destacada de cada título va en itálica y en acento. */
+  .font-display em {
+    font-style: italic;
+    color: var(--color-accent);
   }
 
   /* Recomendado por Lenis. */
@@ -34,7 +54,7 @@
 
 @layer base {
   ::selection {
-    background: var(--color-ink);
+    background: var(--color-accent);
     color: var(--color-paper);
   }
 
@@ -85,4 +105,13 @@
       transition: none;
     }
   }
+}
+
+/*
+ * Máscara de la entrada letra por letra (SplitText en animations/page.ts):
+ * un poco de aire para que no corte los descendentes (g, y) ni la itálica.
+ */
+.letra-mask {
+  padding: 0 0.08em 0.2em;
+  margin: 0 -0.08em -0.2em;
 }
