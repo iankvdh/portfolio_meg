@@ -364,7 +364,8 @@ Diferencias con lo planeado, ya resueltas:
 Meg respondió el cuestionario y pasó las fotos. Lo que cambió:
 
 - **Todo en una página** (como su referencia, fatimachumbiraypalma.netlify.app):
-  hero → cinta → trabajos por marca → sobre mí → experiencia → contacto,
+  hero → cinta → trabajos por marca (sin título: "Trabajos" lleva a la
+  primera) → sobre mí → experiencia → contacto,
   con anclas `#work`, `#about`, `#experience` y `#contact` (iguales en los
   dos idiomas). Se borraron las rutas `/about/`, `/contact/` y
   `/collections/` y sus pares en `/es/`. `src/i18n/rutas.ts` quedó con
@@ -376,11 +377,12 @@ Meg respondió el cuestionario y pasó las fotos. Lo que cambió:
   (ignorada por git).
 - **Identidad:** pasteles cálidos sacados de los fondos de Touche (crema,
   rosa empolvado, cacao y frambuesa de acento; nada de verdes, lilas ni
-  celestes), Fraunces (títulos en minúscula, con una palabra en itálica:
-  `selected *work*`) + Manrope, favicon con una M cursiva.
-- **Animación:** collage de la portada con parallax al mouse y al scroll,
-  cinta que se acelera con el scroll, galerías fijadas en horizontal en
-  escritorio (swipe con scroll-snap en celular), visor a pantalla completa
+  celestes), Fraunces (títulos con mayúscula inicial y una palabra en itálica:
+  `About *me*`) + Manrope, favicon con una M cursiva.
+- **Animación:** collage de la portada con parallax al mouse y al scroll
+  (sus fotos también abren el visor), cinta que se acelera con el scroll,
+  carruseles que giran solos y se frenan con el mouse encima (se mueven a
+  mano con el dedo, el trackpad o arrastrando), visor a pantalla completa
   y cursor "view" / "ver" sólo con mouse. Todo con `prefers-reduced-motion`.
 - **CV en PDF:** los originales, con el celular, la dirección y el Hotmail
   borrados de verdad (no tapados) y el Gmail en su lugar; en `public/cv/`.

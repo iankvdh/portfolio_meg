@@ -54,8 +54,8 @@ completo (stack, decisiones, referencias) está en [CONTEXTO.md](./CONTEXTO.md).
    - El portfolio es **una sola página** por idioma, con anclas por sección
      (`#work`, `#about`, `#experience`, `#contact`). Las URLs se arman con
      `ruta(lang)` y `ancla(seccion, lang)` de `src/i18n/rutas.ts`.
-   - Los títulos van en minúscula y marcan la palabra en itálica entre
-     asteriscos (`selected *work*`); se renderizan con `Titulo.astro`.
+   - Los títulos van con mayúscula inicial y marcan la palabra en itálica
+     entre asteriscos (`About *me*`); se renderizan con `Titulo.astro`.
 9. **Privacidad:** el repo y el sitio son públicos. Nada de datos personales
    de Meg (teléfono, dirección, mails no confirmados) en el código ni en
    `public/`. Los CV originales viven en `privado/` (ignorado por git).
