@@ -48,9 +48,27 @@ const otro = {
 };
 ---
 
-{/* `mix-blend-difference` deja el texto legible sobre fondo claro y sobre fotos. */}
-<header class="fixed inset-x-0 top-0 z-40 text-white mix-blend-difference">
-  <div class="flex items-center justify-between gap-4 px-5 py-2 md:px-12 md:py-4">
+{/*
+  Un degradé del color del fondo deja el nombre siempre legible al scrollear.
+  Sobre las secciones oscuras (`data-tema="oscuro"`, lo marca
+  animations/secciones.ts con `data-oscuro`), el degradé y el texto pasan a
+  oscuro. Con el menú abierto, el header queda claro sobre el panel.
+  (`has-[…]` con `!` le gana a `data-oscuro`, aunque esté sobre Contacto). Sólo cambia la opacidad de las capas.
+  El borde de abajo del degradé no tapa clics (`pointer-events-none`).
+*/}
+<header
+  data-header
+  class="group/header pointer-events-none fixed inset-x-0 top-0 z-50 pb-2 text-ink data-oscuro:text-paper has-[[aria-expanded=true]]:text-ink!"
+>
+  <div
+    aria-hidden="true"
+    class="absolute inset-0 -z-10 bg-linear-to-b from-paper/85 from-35% to-transparent transition-opacity duration-300 group-data-oscuro/header:opacity-0 group-has-[[aria-expanded=true]]/header:opacity-100!"
+  ></div>
+  <div
+    aria-hidden="true"
+    class="absolute inset-0 -z-10 bg-linear-to-b from-ink/85 from-35% to-transparent opacity-0 transition-opacity duration-300 group-data-oscuro/header:opacity-100 group-has-[[aria-expanded=true]]/header:opacity-0!"
+  ></div>
+  <div class="pointer-events-auto flex items-center justify-between gap-4 px-5 py-2 md:px-12 md:py-4">
     <a
       href={ruta(lang)}
       class="inline-flex min-h-11 items-center font-display text-[0.95rem] tracking-tight whitespace-nowrap sm:text-lg md:text-xl"
@@ -133,24 +151,40 @@ const otro = {
   </div>
 </header>
 
-{/* Fuera del header para que no herede el `mix-blend-difference`. */}
-<div
-  id="menu-mobile"
-  data-menu
-  hidden
-  class="fixed inset-0 z-30 flex flex-col justify-end bg-ink px-5 pt-24 pb-12 text-paper lg:hidden"
->
-  <nav aria-label={tr('nav.principal')}>
-    <ul class="space-y-2">
+{/*
+  Menú de celular y tablet: un panel claro que baja desde arriba, con la
+  página atenuada detrás. No bloquea el scroll: al scrollear, o al tocar
+  fuera del panel, se cierra (animations/menu.ts).
+*/}
+<div id="menu-mobile" data-menu hidden class="fixed inset-0 z-40 lg:hidden">
+  <div data-menu-fondo class="absolute inset-0 bg-ink/30"></div>
+  <nav
+    aria-label={tr('nav.principal')}
+    data-menu-panel
+    data-lenis-prevent
+    class="relative max-h-dvh overflow-y-auto overscroll-contain border-b border-ink/15 bg-paper px-5 pt-18 pb-8 text-ink md:px-12"
+  >
+    <ul class="divide-y divide-ink/15 border-y border-ink/15">
       {links.map((link) => (
         <li class="overflow-hidden">
+          {/*
+            Al pasar el mouse (o al tocar, con `active:`) aparece un fondo
+            rosa y el texto se corre: así se ve que es un link. Sólo cambian
+            opacidad y transform.
+          */}
           <a
             href={link.href}
             data-menu-link
             data-ancla={link.seccion}
-            class="block py-1 font-display text-[clamp(2.75rem,14vw,5rem)] leading-none"
+            class="group relative isolate flex min-h-12 items-center px-2 py-3 font-display text-[clamp(1.25rem,4.5vw,1.625rem)] leading-tight aria-[current=true]:text-accent aria-[current=true]:italic"
           >
-            {link.texto}
+            <span
+              aria-hidden="true"
+              class="absolute inset-0 -z-10 bg-blush opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-active:opacity-100"
+            ></span>
+            <span class="transition-transform duration-300 ease-out group-hover:translate-x-2 group-active:translate-x-2">
+              {link.texto}
+            </span>
           </a>
         </li>
       ))}

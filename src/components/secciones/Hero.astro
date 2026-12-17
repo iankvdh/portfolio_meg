@@ -27,19 +27,19 @@ const [nombre = '', ...resto] = nombreSitio.split(' ');
 const apellido = resto.pop() ?? '';
 const particulas = resto.join(' ');
 
-// Posición y profundidad de cada capa del collage (en escritorio). La
-// profundidad multiplica el movimiento con el mouse y con el scroll.
+// Posición y profundidad de cada capa del collage. La profundidad multiplica
+// el movimiento con el mouse y con el scroll.
 const capas = [
   {
-    clase: 'md:top-0 md:right-0 md:w-[56%] md:z-10',
+    clase: 'top-0 right-0 w-[56%] z-10',
     profundidad: 1,
   },
   {
-    clase: 'md:top-[16%] md:left-0 md:w-[38%] md:z-20',
+    clase: 'top-[16%] left-0 w-[38%] z-20',
     profundidad: 1.8,
   },
   {
-    clase: 'md:right-[30%] md:bottom-0 md:w-[32%] md:z-30',
+    clase: 'right-[30%] bottom-0 w-[32%] z-30',
     profundidad: 2.6,
   },
 ];
@@ -48,25 +48,22 @@ const capas = [
 <section
   data-hero
   aria-labelledby="titulo-hero"
-  class="relative flex flex-col overflow-hidden px-5 pt-24 pb-12 md:min-h-[min(100dvh,62rem)] md:flex-row md:items-end md:px-12 md:pt-28 md:pb-16"
+  class="relative isolate flex flex-col overflow-hidden px-5 pt-28 pb-12 md:min-h-[min(100dvh,62rem)] md:flex-row md:items-end md:px-12 md:pt-32 md:pb-16"
 >
   {/*
-    Collage: en celular, una sola foto debajo del nombre. Cada foto abre el
-    visor; el botón va adentro de las capas que se mueven.
+    Collage de tres fotos: en celular va debajo del nombre y en escritorio a
+    la derecha. Cada foto abre el visor; el botón va adentro de las capas
+    que se mueven. `isolate` en la sección: sus capas no tapan el menú.
   */}
   <div
     data-visor-grupo
-    class="relative order-last mt-10 ml-auto w-[78%] max-w-sm md:absolute md:inset-y-24 md:right-12 md:mt-0 md:w-[48%] md:max-w-none lg:w-[44%]"
+    class="relative order-last mx-auto mt-10 aspect-[0.85] w-full max-w-md md:absolute md:inset-y-28 md:right-12 md:mt-0 md:aspect-auto md:w-[48%] md:max-w-none lg:w-[44%]"
   >
     {fotos.map((foto, i) => (
       <figure
         data-capa
         data-profundidad={capas[i]?.profundidad}
-        class:list={[
-          'md:absolute',
-          i > 0 && 'hidden md:block',
-          capas[i]?.clase,
-        ]}
+        class:list={['absolute', capas[i]?.clase]}
       >
         <div data-capa-mouse>
           <div data-capa-entrada class="overflow-hidden bg-blush">
@@ -83,7 +80,7 @@ const capas = [
                 src={foto.imagen}
                 alt=""
                 widths={[400, 640, 900, 1200]}
-                sizes="(min-width: 768px) 26vw, 78vw"
+                sizes="(min-width: 768px) 26vw, 56vw"
                 loading={i === 0 ? 'eager' : 'lazy'}
                 fetchpriority={i === 0 ? 'high' : 'auto'}
                 class="aspect-2/3 w-full object-cover"

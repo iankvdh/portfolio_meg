@@ -9,6 +9,8 @@ gsap.registerPlugin(ScrollTrigger);
  *
  * - Marca con `aria-current` el link (`[data-ancla]`) de la sección
  *   (`[data-seccion]`) que ocupa el centro de la pantalla.
+ * - Pone `data-oscuro` en el header (`[data-header]`) mientras pasa por
+ *   encima de una sección oscura (`[data-tema="oscuro"]`).
  * - Al tocar un link de la misma página, scrollea con Lenis (o nativo),
  *   actualiza el `#` de la URL y lleva el foco a la sección.
  */
@@ -34,6 +36,23 @@ export function initSecciones(root: Document = document): () => void {
     }),
   );
 
+  // Altura aproximada del texto del header: ahí se mira qué hay debajo.
+  const header = root.querySelector<HTMLElement>('[data-header]');
+  let oscurasDebajo = 0;
+  const triggersTema = [
+    ...root.querySelectorAll<HTMLElement>('[data-tema="oscuro"]'),
+  ].map((seccion) =>
+    ScrollTrigger.create({
+      trigger: seccion,
+      start: 'top 24px',
+      end: 'bottom 24px',
+      onToggle: (self) => {
+        oscurasDebajo += self.isActive ? 1 : -1;
+        header?.toggleAttribute('data-oscuro', oscurasDebajo > 0);
+      },
+    }),
+  );
+
   const alTocar = (e: MouseEvent) => {
     const link = e.currentTarget as HTMLAnchorElement;
     const url = new URL(link.href);
@@ -50,7 +69,8 @@ export function initSecciones(root: Document = document): () => void {
   links.forEach((link) => link.addEventListener('click', alTocar));
 
   return () => {
-    triggers.forEach((trigger) => trigger.kill());
+    [...triggers, ...triggersTema].forEach((trigger) => trigger.kill());
+    header?.removeAttribute('data-oscuro');
     links.forEach((link) => link.removeEventListener('click', alTocar));
   };
 }
