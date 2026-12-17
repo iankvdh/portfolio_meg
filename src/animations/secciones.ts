@@ -44,8 +44,8 @@ export function initSecciones(root: Document = document): () => void {
   ].map((seccion) =>
     ScrollTrigger.create({
       trigger: seccion,
-      start: 'top 40px',
-      end: 'bottom 40px',
+      start: 'top 24px',
+      end: 'bottom 24px',
       onToggle: (self) => {
         oscurasDebajo += self.isActive ? 1 : -1;
         header?.toggleAttribute('data-oscuro', oscurasDebajo > 0);
