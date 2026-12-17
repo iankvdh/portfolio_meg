@@ -5,8 +5,14 @@ import {
   otroIdioma,
   type Idioma,
 } from '../i18n/idiomas';
-import { identificarRuta, ruta, urlEquivalente } from '../i18n/rutas';
-import { t } from '../i18n/ui';
+import {
+  ancla,
+  ruta,
+  secciones,
+  urlEquivalente,
+  type Seccion,
+} from '../i18n/rutas';
+import { t, type ClaveUi } from '../i18n/ui';
 import { nombreSitio } from '../lib/sitio';
 
 interface Props {
@@ -16,35 +22,20 @@ interface Props {
 const { lang } = Astro.props;
 const tr = t(lang);
 const pathname = Astro.url.pathname;
-const actual = identificarRuta(pathname)?.nombre;
+const textoSeccion = {
+  work: 'nav.trabajos',
+  about: 'nav.sobre',
+  experience: 'nav.experiencia',
+  contact: 'nav.contacto',
+} as const satisfies Record<Seccion, ClaveUi>;
 
-const links: {
-  href: string;
-  texto: string;
-  activo: boolean;
-  current: 'page' | 'true';
-}[] = [
-  // Las colecciones viven en la portada: "Trabajos" lleva a su grilla.
-  {
-    href: `${ruta('inicio', lang)}#trabajos`,
-    texto: tr('nav.trabajos'),
-    activo: actual === 'coleccion',
-    // En una colección, "Trabajos" marca la sección, no la página.
-    current: 'true',
-  },
-  {
-    href: ruta('sobre', lang),
-    texto: tr('nav.sobre'),
-    activo: actual === 'sobre',
-    current: 'page',
-  },
-  {
-    href: ruta('contacto', lang),
-    texto: tr('nav.contacto'),
-    activo: actual === 'contacto',
-    current: 'page',
-  },
-];
+// Anclas de la página única. El link de la sección visible lleva
+// `aria-current` (lo marca animations/secciones.ts al scrollear).
+const links = secciones.map((seccion) => ({
+  seccion,
+  href: ancla(seccion, lang),
+  texto: tr(textoSeccion[seccion]),
+}));
 
 const selector = idiomas.map((idioma) => ({
   idioma,
@@ -61,19 +52,19 @@ const otro = {
 <header class="fixed inset-x-0 top-0 z-40 text-white mix-blend-difference">
   <div class="flex items-center justify-between gap-4 px-5 py-2 md:px-12 md:py-4">
     <a
-      href={ruta('inicio', lang)}
-      class="inline-flex min-h-11 items-center font-display text-lg tracking-tight md:text-xl"
+      href={ruta(lang)}
+      class="inline-flex min-h-11 items-center font-display text-[0.95rem] tracking-tight whitespace-nowrap sm:text-lg md:text-xl"
     >
       {nombreSitio}
     </a>
 
-    <nav aria-label={tr('nav.principal')} class="hidden md:block">
-      <ul class="flex items-center gap-8 text-sm tracking-wide uppercase">
+    <nav aria-label={tr('nav.principal')} class="hidden lg:block">
+      <ul class="flex items-center gap-6 text-sm tracking-wide uppercase lg:gap-8">
         {links.map((link) => (
           <li>
             <a
               href={link.href}
-              aria-current={link.activo ? link.current : undefined}
+              data-ancla={link.seccion}
               class="subrayado inline-flex min-h-11 items-center"
             >
               {link.texto}
@@ -131,7 +122,7 @@ const otro = {
         data-menu-boton
         aria-controls="menu-mobile"
         aria-expanded="false"
-        class="group inline-flex min-h-11 min-w-11 items-center justify-center text-sm tracking-wide uppercase md:hidden"
+        class="group inline-flex min-h-11 min-w-11 items-center justify-center text-sm tracking-wide uppercase lg:hidden"
       >
         <span class="group-aria-expanded:hidden">{tr('nav.menu')}</span>
         <span class="hidden group-aria-expanded:inline">
@@ -147,7 +138,7 @@ const otro = {
   id="menu-mobile"
   data-menu
   hidden
-  class="fixed inset-0 z-30 flex flex-col justify-end bg-ink px-5 pt-24 pb-12 text-paper md:hidden"
+  class="fixed inset-0 z-30 flex flex-col justify-end bg-ink px-5 pt-24 pb-12 text-paper lg:hidden"
 >
   <nav aria-label={tr('nav.principal')}>
     <ul class="space-y-2">
@@ -156,7 +147,7 @@ const otro = {
           <a
             href={link.href}
             data-menu-link
-            aria-current={link.activo ? link.current : undefined}
+            data-ancla={link.seccion}
             class="block py-1 font-display text-[clamp(2.75rem,14vw,5rem)] leading-none"
           >
             {link.texto}

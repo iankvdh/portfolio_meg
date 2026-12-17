@@ -22,12 +22,16 @@ export function animatePage(root: ParentNode = document): () => void {
       const split = SplitText.create(el, {
         type: 'chars,words',
         mask: 'chars',
+        // La máscara de cada letra se llama `letra-mask` (ver global.css).
+        charsClass: 'letra',
       });
       gsap.from(split.chars, {
         yPercent: 110,
         duration: 1.1,
         ease: 'expo.out',
         stagger: 0.025,
+        // Sin máscaras al terminar: así no recortan descendentes ni itálicas.
+        onComplete: () => split.revert(),
       });
     });
 
@@ -37,7 +41,7 @@ export function animatePage(root: ParentNode = document): () => void {
         opacity: 0,
         duration: 1,
         ease: 'power3.out',
-        scrollTrigger: { trigger: el, start: 'top 85%' },
+        scrollTrigger: { trigger: el, start: 'top 95%' },
       });
     });
   });

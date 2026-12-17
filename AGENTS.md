@@ -51,10 +51,11 @@ completo (stack, decisiones, referencias) está en [CONTEXTO.md](./CONTEXTO.md).
    - Ningún texto visible se escribe directo en un componente: los de
      interfaz van en `src/i18n/ui.ts` (las dos lenguas, mismas claves) y el
      contenido en campos planos `campo` (español) + `campoEn` (inglés).
-   - Las URLs se arman con `ruta()` de `src/i18n/rutas.ts`; una página nueva
-     se agrega a ese mapa y tiene un envoltorio fino en cada idioma
-     (`src/pages/…` y `src/pages/es/…`) sobre un componente de
-     `src/components/paginas/` que recibe `lang`.
+   - El portfolio es **una sola página** por idioma, con anclas por sección
+     (`#work`, `#about`, `#experience`, `#contact`). Las URLs se arman con
+     `ruta(lang)` y `ancla(seccion, lang)` de `src/i18n/rutas.ts`.
+   - Los títulos van con mayúscula inicial y marcan la palabra en itálica
+     entre asteriscos (`About *me*`); se renderizan con `Titulo.astro`.
 9. **Privacidad:** el repo y el sitio son públicos. Nada de datos personales
    de Meg (teléfono, dirección, mails no confirmados) en el código ni en
    `public/`. Los CV originales viven en `privado/` (ignorado por git).
@@ -64,11 +65,14 @@ completo (stack, decisiones, referencias) está en [CONTEXTO.md](./CONTEXTO.md).
 - Páginas: `src/pages/`. Layouts: `src/layouts/`.
 - Componentes `.astro` e islas `.tsx`: `src/components/`.
 - Animaciones: `src/animations/`. Utilidades puras: `src/lib/`.
-- Contenido: `src/content/colecciones/` y el CV en `src/content/cv/`
-  (YAML). Fotos: `src/assets/`.
+- Contenido: una entrada por marca en `src/content/marcas/` y el CV en
+  `src/content/cv/` (YAML). Fotos optimizadas: `src/assets/marcas/`, generadas
+  con `scripts/optimizar-fotos.py` desde `fotos/` (los originales, ignorada
+  por git: nunca se suben).
 - Idiomas: `src/i18n/` (idiomas, rutas traducidas y textos de interfaz).
-- Páginas por idioma: componentes en `src/components/paginas/`, envoltorios
-  en `src/pages/` (inglés) y `src/pages/es/` (español).
+- Página por idioma: `src/components/paginas/Inicio.astro` arma las
+  secciones de `src/components/secciones/`; los envoltorios son
+  `src/pages/index.astro` (inglés) y `src/pages/es/index.astro` (español).
 - Tests: colocalizados (`*.test.ts`). Las islas usan
   `// @vitest-environment happy-dom`.
 

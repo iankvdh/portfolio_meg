@@ -1,22 +1,30 @@
 # Datos personales y de contacto. Una sola entrada.
 #
-# El repo y el sitio son públicos: acá va sólo lo que Meg confirme que quiere
-# mostrar. Mail, Instagram y el PDF del CV quedan sin cargar hasta que
-# responda el cuestionario (lo que no está cargado no se muestra).
+# El repo y el sitio son públicos: acá va sólo lo que Meg confirmó que quiere
+# mostrar (sólo el Gmail; nada de celular ni dirección). Lo que no está
+# cargado no se muestra.
 - id: meggie
-  rol: Diseñadora de indumentaria
-  rolEn: Fashion Designer
-  bio: >-
+  rol: Diseñadora de indumentaria y textil
+  rolEn: Fashion & Textile Designer
+  resumen: >-
     Diseñadora de indumentaria graduada en FADU-UBA, con experiencia en
-    desarrollo de producto, armado de fichas técnicas, seguimiento de
-    producción y diseño textil. Trabajo con talleres, muestras, costos y
-    desarrollo de colecciones. Perfil creativo, organizado y orientado al
-    detalle.
+    sportswear y ropa interior.
+  resumenEn: >-
+    Fashion designer graduated from FADU-UBA, with experience in sportswear
+    and underwear.
+  # Bio escrita por Meg; la versión en inglés es una traducción.
+  bio: >-
+    Me inspiro en las cosas cotidianas, la naturaleza y los pequeños detalles
+    que muchas veces pasan desapercibidos. A la hora de diseñar, me gusta
+    analizar el uso y la función de cada producto, buscando mejorar su
+    practicidad y comodidad. Presto especial atención a los detalles, porque
+    creo que son los que terminan de darle identidad a cada diseño.
   bioEn: >-
-    Fashion designer graduated from FADU-UBA, with experience in product
-    development, technical spec sheets, production tracking and textile
-    design. Hands-on work with workshops, samples, costing and collection
-    development. Creative, organized and detail-oriented.
+    I find inspiration in everyday things, nature and the small details that
+    often go unnoticed. When I design, I like to analyze how each product is
+    used and what it is for, looking to make it more practical and
+    comfortable. I pay close attention to details, because I believe they are
+    what ultimately give each design its identity.
   herramientas:
     - nombre: Photoshop
       nivel: avanzado
@@ -43,4 +51,9 @@
       idiomaEn: English
       nivel: Oral bilingüe, escrito avanzado
       nivelEn: Bilingual spoken, advanced written
+  email: personalizados.megs@gmail.com
   linkedin: https://www.linkedin.com/in/meggie-von-der-heyde
+  behance: https://www.behance.net/meivonderheyde
+  # PDF en public/cv/ (los originales, sin celular ni dirección).
+  cvPdf: /cv/meggie-von-der-heyde-cv-es.pdf
+  cvPdfEn: /cv/meggie-von-der-heyde-cv-en.pdf

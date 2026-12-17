@@ -359,6 +359,34 @@ Diferencias con lo planeado, ya resueltas:
   `public/cv/` sólo cuando Meg confirme qué datos mostrar, y se activa el
   botón con `cvPdf` / `cvPdfEn` en `perfil.yaml`.
 
+### Página única con el contenido real (rama `feat/pagina-unica`, diciembre 2026)
+
+Meg respondió el cuestionario y pasó las fotos. Lo que cambió:
+
+- **Todo en una página** (como su referencia, fatimachumbiraypalma.netlify.app):
+  hero → cinta → trabajos por marca (sin título: "Trabajos" lleva a la
+  primera) → sobre mí → experiencia → contacto,
+  con anclas `#work`, `#about`, `#experience` y `#contact` (iguales en los
+  dos idiomas). Se borraron las rutas `/about/`, `/contact/` y
+  `/collections/` y sus pares en `/es/`. `src/i18n/rutas.ts` quedó con
+  `ruta(lang)` y `ancla(seccion, lang)`.
+- **Contenido:** la colección `colecciones` pasó a `marcas`
+  (`src/content/marcas/`): Touche Sport (con 6 fichas técnicas abajo),
+  Playboy e Yvette. Fotos optimizadas en `src/assets/marcas/` con
+  `scripts/optimizar-fotos.py`; los originales quedan en `fotos/`
+  (ignorada por git).
+- **Identidad:** pasteles cálidos sacados de los fondos de Touche (crema,
+  rosa empolvado, cacao y frambuesa de acento; nada de verdes, lilas ni
+  celestes), Fraunces (títulos con mayúscula inicial y una palabra en itálica:
+  `About *me*`) + Manrope, favicon con una M cursiva.
+- **Animación:** collage de la portada con parallax al mouse y al scroll
+  (sus fotos también abren el visor), cinta que se acelera con el scroll,
+  carruseles que giran solos y se frenan con el mouse encima (se mueven a
+  mano con el dedo, el trackpad o arrastrando), visor a pantalla completa
+  y cursor "view" / "ver" sólo con mouse. Todo con `prefers-reduced-motion`.
+- **CV en PDF:** los originales, con el celular, la dirección y el Hotmail
+  borrados de verdad (no tapados) y el Gmail en su lugar; en `public/cv/`.
+
 ### Repo y ramas
 
 - GitHub: `git@github.com:iankvdh/portfolio_meg.git` (**público**).
@@ -376,70 +404,25 @@ Historial hasta acá:
 3. `chore(config): usar la URL de producción de Vercel como site`
 4. `docs: actualizar el contexto con el deploy y los próximos pasos`
 
-## 10. Próximo paso: definir la identidad con Meg
+## 10. Pendientes
 
-**Cuestionario enviado:** las preguntas de abajo están armadas para Meg en
-un documento compartible (Claude Docs, link en manos del autor), con la
-revisión del CV (diferencias entre ES y EN y erratas) y las preguntas de
-privacidad. Idioma y CV ya están resueltos (ver §9). Con sus respuestas se
-completan `@theme`, las fuentes, `perfil.yaml` (mail, Instagram, PDF) y las
-colecciones reales.
+El cuestionario de identidad ya está respondido (link en manos del autor) y
+aplicado (ver §9). Queda:
 
-La base técnica está lista. Lo que sigue es de diseño y contenido, y sale de
-una charla con Meg. Lo que hay que definir:
+**Para confirmar con Meg**
 
-**Identidad y tono**
+- Playboy e Yvette: ¿para qué empresa (¿Romanaca?), con qué puesto y en qué
+  años? Hoy se muestran sólo con marca y categoría.
+- PDF del CV en español: todavía dice "moldería" y tiene las erratas que
+  se le marcaron; hay que rehacerlo desde el original.
+- Instagram: no lo pasó; si quiere mostrarlo, va en `perfil.yaml`.
+- Validar en el preview la paleta, las fuentes y los textos en inglés (la
+  bio en inglés es una traducción).
 
-- Tres o cuatro palabras que describan su trabajo (por ejemplo: sastrería,
-  experimental, sustentable, minimalista, artesanal).
-- Portfolios, marcas o sitios que le gusten, y qué le gusta de cada uno.
-  Referencias útiles: Awwwards, Codrops, sitios de marcas de moda que admire.
-- Para quién es el sitio: marcas que contratan, estudios, prensa, clientes
-  particulares. Cambia qué se muestra primero.
+**Técnico**
 
-**Visual**
-
-- Paleta: dos o tres colores base y uno de acento. ¿Fondo claro, oscuro o
-  cambia por colección?
-- Tipografías: una de títulos (display, con carácter) y una de texto (legible).
-  Preferir Google Fonts u otras con licencia web libre; autoalojar con
-  `@fontsource`.
-- Logo o firma: ¿tiene uno, o el nombre en una tipografía alcanza?
-
-**Contenido**
-
-- Colecciones: cuáles van, en qué orden; por cada una, título, año, texto y
-  fotos (portada + galería), con créditos de fotografía si corresponde.
-- Fotos en la mejor calidad que tenga (el sitio las optimiza solo). Formato
-  vertical u horizontal predominante: define la grilla.
-- Sobre mí / CV: bio corta, formación, experiencia, premios o prensa. ¿CV
-  descargable en PDF?
-- Contacto: mail, Instagram, otras redes. ¿Formulario o solo links?
-- Idioma: ¿sólo español, o también inglés? (conviene decidirlo antes de
-  armar las páginas).
-
-**Experiencia y animación**
-
-- ¿Qué tan intensa? Desde transiciones sutiles hasta una experiencia más
-  inmersiva (cursor personalizado, efectos WebGL sobre las fotos).
-- Momento estrella: ¿la portada, la transición de grilla a colección, la
-  galería?
-
-**Dominio**
-
-- ¿Dominio propio (por ejemplo `megapellido.com`)? Se compra aparte y se
-  conecta en Vercel → Domains; después se actualiza `site`.
-
-Con esas respuestas, los pasos técnicos son:
-
-1. Pasar paleta y tipografías a `@theme` en `src/styles/global.css` e
-   instalar las fuentes.
-2. Reemplazar las colecciones e imágenes de ejemplo de `src/content/` y
-   `src/assets/` por las reales.
-3. Diseñar y animar inicio, colección, sobre mí y contacto (componentes en
-   `src/components/`, animaciones en `src/animations/`).
-4. Agregar la imagen Open Graph (`public/og.jpg`) y la meta `og:image` en
+1. Imagen Open Graph (`public/og.jpg`) y meta `og:image` en
    `BaseLayout.astro`.
-5. Revisar Lighthouse en mobile (objetivo: 90 o más) y
-   `prefers-reduced-motion`.
-6. Más adelante: Keystatic para que Meg edite sola (§4).
+2. Lighthouse en mobile (objetivo: 90 o más) y prueba en un teléfono real:
+   swipe de galerías, visor, menú y anclas.
+3. Más adelante: Keystatic para que Meg edite sola (§4).

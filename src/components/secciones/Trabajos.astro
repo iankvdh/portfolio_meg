@@ -1,0 +1,33 @@
+---
+import BloqueMarca from './BloqueMarca.astro';
+import type { Idioma } from '../../i18n/idiomas';
+import { t } from '../../i18n/ui';
+import { getMarcas } from '../../lib/contenido';
+
+interface Props {
+  lang: Idioma;
+}
+
+const { lang } = Astro.props;
+const tr = t(lang);
+const marcas = await getMarcas();
+---
+
+<section
+  id="work"
+  data-seccion
+  tabindex="-1"
+  aria-labelledby="titulo-trabajos"
+  class="scroll-mt-0 pt-20 pb-24 outline-none md:pt-28 md:pb-40"
+>
+  {/* Sin título visible: "Trabajos" en el menú lleva directo a la primera marca. */}
+  <h2 id="titulo-trabajos" class="sr-only">
+    {tr('trabajos.titulo')}
+  </h2>
+
+  <div class="space-y-24 md:space-y-40">
+    {marcas.map((marca, i) => (
+      <BloqueMarca marca={marca} numero={i + 1} lang={lang} />
+    ))}
+  </div>
+</section>
