@@ -167,23 +167,26 @@ const otro = {
     <ul class="divide-y divide-ink/15 border-y border-ink/15">
       {links.map((link, i) => (
         <li class="overflow-hidden">
+          {/*
+            Al pasar el mouse (o al tocar, con `active:`) aparece un fondo
+            rosa y el texto se corre: así se ve que es un link. Sólo cambian
+            opacidad y transform.
+          */}
           <a
             href={link.href}
             data-menu-link
             data-ancla={link.seccion}
-            class="group flex min-h-14 items-center justify-between gap-4 py-3 font-display text-[clamp(1.5rem,6vw,2rem)] leading-tight aria-[current=true]:text-accent aria-[current=true]:italic"
+            class="group relative isolate flex min-h-12 items-center px-2 py-3 font-display text-[clamp(1.25rem,4.5vw,1.625rem)] leading-tight aria-[current=true]:text-accent aria-[current=true]:italic"
           >
-            <span class="flex items-baseline gap-4">
+            <span
+              aria-hidden="true"
+              class="absolute inset-0 -z-10 bg-blush opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-active:opacity-100"
+            ></span>
+            <span class="flex items-baseline gap-4 transition-transform duration-300 ease-out group-hover:translate-x-2 group-active:translate-x-2">
               <span class="font-body text-xs text-muted tabular-nums not-italic">
                 {String(i + 1).padStart(2, '0')}
               </span>
               {link.texto}
-            </span>
-            <span
-              aria-hidden="true"
-              class="text-xl transition-transform duration-300 group-active:translate-x-1"
-            >
-              →
             </span>
           </a>
         </li>
